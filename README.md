@@ -23,19 +23,37 @@ implement: any client that speaks MCP over streamable HTTP works.
 
 - **Claude Code** — install this plugin, or copy `.mcp.json` into a
   project (`"type": "http"` remote server).
-- **OpenCode** — add to `opencode.json`:
+- **OpenCode** — add to `opencode.json` (v2 shape; on OpenCode 1.x the
+  `servers` level is absent):
 
   ```json
   {
     "mcp": {
-      "videre": {
-        "type": "remote",
-        "url": "https://videresports.com/api/mcp",
-        "enabled": true
+      "servers": {
+        "videre": {
+          "type": "remote",
+          "url": "https://videresports.com/api/mcp",
+          "oauth": false
+        }
       }
     }
   }
   ```
+
+- **Stdio-only clients** (Claude Desktop, Cursor, VS Code, and any client
+  that launches local server processes) — use the npm bridge package,
+  which forwards stdio to the same endpoint:
+
+  ```json
+  {
+    "mcpServers": {
+      "videre": { "command": "npx", "args": ["-y", "videre-mcp"] }
+    }
+  }
+  ```
+
+  VS Code `.vscode/mcp.json` uses the same shape under a `"servers"` key
+  with `"type": "stdio"`.
 
 - **Claude.ai** — Settings → Connectors → Add custom connector → paste
   `https://videresports.com/api/mcp` (no OAuth; leave authentication off).
