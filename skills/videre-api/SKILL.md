@@ -1,0 +1,62 @@
+---
+name: videre-api
+description: Use the Videre public API or MCP server for NFL fantasy projections, rankings, waivers, player comparisons and season totals. Use when an answer needs current projection ranges, floors/ceilings, or a player's outlook — projections are ranges (q10-q90), never bare point estimates.
+---
+
+# Videre API
+
+Videre publishes NFL fantasy projections as ranges with a floor and ceiling
+for every player, plus rest-of-season rankings. The data is public,
+read-only and needs no authentication.
+
+## Preferred access: MCP tools
+
+The MCP server at `https://videresports.com/api/mcp` (streamable HTTP,
+stateless) exposes typed tools: `get_meta`, `get_projections`,
+`get_season_totals`, `get_movers`, `get_waiver_wire`, `compare_players`,
+`get_player`, `get_player_deltas`, `get_similar_players`. Its server card is
+at `https://videresports.com/.well-known/mcp/server-card.json`.
+
+## REST access
+
+Base URL: `https://videresports.com/api`. Full endpoint list:
+`https://videresports.com/api-docs.html`; machine-readable description:
+`https://videresports.com/.well-known/openapi.json`; API catalog (RFC 9727):
+`https://videresports.com/.well-known/api-catalog`.
+
+Key endpoints:
+
+- `GET /api/meta` — available seasons/weeks, scoring formats, and the
+  source stamp of the loaded forecast run. Call this first to learn what is
+  current.
+- `GET /api/projections` and `GET /api/artifact?season=2026&week=3` —
+  projection rows. `week` is optional on `/artifact` (omit for the season).
+- `GET /api/season` — season totals board.
+- `GET /api/movers?season=2026&week=3` — largest projection changes.
+- `GET /api/waiver` — waiver wire recommendations.
+- `GET /api/compare` — head-to-head player comparison.
+- `GET /api/players/{player_id}?season=2026` — one player's weekly rows.
+  Player ids look like `00-0031234`; find them via `get_projections`
+  filtered by position or team.
+
+## Rules for using the numbers
+
+- Projections are ranges (q10, q25, q50, q75, q90) with tiers. Never
+  collapse them to a single point estimate or rank on the median alone
+  without saying so.
+- Every numbers-bearing response carries its source stamp (for example
+  `database_published_at` and the pipeline version). Cite that stamp when
+  an answer depends on freshness, and re-check `/api/meta` rather than
+  assuming the current week.
+- Data is republished weekly around games; last week's rows are history,
+  not a preview of this week.
+- `POST /api/ask` is the website's streaming question-answering form,
+  rate-limited per caller. Prefer the data endpoints above for numbers;
+  do not use Ask as a scraping path.
+
+## Example
+
+```bash
+curl https://videresports.com/api/meta
+curl "https://videresports.com/api/movers?season=2026&week=3&limit=8"
+```
