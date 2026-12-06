@@ -14,6 +14,39 @@ the `videre-api` skill. The server itself is hosted by Videre at
   tools: projections are ranges (q10-q90), never bare point estimates;
   cite the source stamp on every numbers-bearing answer.
 
+## Connect your client
+
+Every client below talks to the same public endpoint
+(`https://videresports.com/api/mcp`, MCP streamable HTTP transport,
+stateless, no authentication). There is no Videre-specific protocol to
+implement: any client that speaks MCP over streamable HTTP works.
+
+- **Claude Code** — install this plugin, or copy `.mcp.json` into a
+  project (`"type": "http"` remote server).
+- **OpenCode** — add to `opencode.json`:
+
+  ```json
+  {
+    "mcp": {
+      "videre": {
+        "type": "remote",
+        "url": "https://videresports.com/api/mcp",
+        "enabled": true
+      }
+    }
+  }
+  ```
+
+- **Claude.ai** — Settings → Connectors → Add custom connector → paste
+  `https://videresports.com/api/mcp` (no OAuth; leave authentication off).
+- **ChatGPT** — Settings → Connectors → Create → MCP server URL
+  `https://videresports.com/api/mcp` (no authentication).
+- **Any other MCP client** — point it at the URL above with the
+  streamable HTTP transport. Stateless mode also answers a bare
+  `tools/list` JSON-RPC request with no prior `initialize` handshake,
+  which is how lightweight bridges (including cloud browser bridges)
+  discover the tools.
+
 ## Use without the plugin
 
 Point any MCP client at `https://videresports.com/api/mcp`, or call the
