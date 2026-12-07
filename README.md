@@ -13,6 +13,30 @@ the `videre-api` skill. The server itself is hosted by Videre at
 - `skills/videre-api/SKILL.md` — guidance for agents using the API/MCP
   tools: projections are ranges (q10-q90), never bare point estimates;
   cite the source stamp on every numbers-bearing answer.
+- `bin/videre-connect.js` — registers the MCP server and the skill in
+  every detected agent harness, or reports what is missing with
+  `--check`.
+
+## Connect every harness at once
+
+`videre-connect` writes the Videre MCP server entry and the `videre-api`
+skill into every harness it finds installed: Claude Code, Codex, OpenCode,
+Cursor, VS Code, Gemini CLI, Antigravity, Claude Desktop and Cline. It
+detects each harness by its own directory, edits only the Videre entry
+(keeping every other setting, comment and TOML section byte identical),
+and re-running it is a no-op.
+
+```bash
+videre-connect                # register in every detected harness
+videre-connect --check        # report status; exits 1 if anything is missing or stale
+videre-connect --harness codex --harness cursor
+videre-connect --endpoint https://staging.example/api/mcp
+videre-connect --no-skill     # MCP server only
+videre-connect --json         # machine-readable results
+```
+
+Claude Desktop is stdio-only, so its entry points at the `videre-mcp`
+bridge from the same installation that runs `videre-connect`.
 
 ## Connect your client
 
