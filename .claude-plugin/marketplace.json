@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "videre",
+  "description": "Videre agent plugin: the Videre MCP server and API skill for football analytics.",
+  "owner": {
+    "name": "Videre"
+  },
+  "plugins": [
+    {
+      "name": "videre-football",
+      "description": "Videre NFL projections, rankings and player data (read-only MCP server plus API skill).",
+      "category": "analytics",
+      "source": "./"
+    }
+  ]
+}
