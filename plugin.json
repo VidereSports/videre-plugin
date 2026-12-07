@@ -1,0 +1,95 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "videre-football",
+  "version": "1.1.0",
+  "description": "Videre NFL projections, rankings and player data as read-only MCP tools, plus the videre-api skill.",
+  "author": {
+    "name": "Videre",
+    "url": "https://videresports.com"
+  },
+  "homepage": "https://videresports.com",
+  "repository": "https://github.com/VidereSports/videre-plugin",
+  "license": "MIT",
+  "keywords": ["nfl", "fantasy-football", "projections", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Videre Football",
+        "shortDescription": "NFL projections as ranges",
+        "longDescription": "Videre Football serves NFL fantasy projections as ranges with a floor and ceiling, not single numbers, plus season totals, rankings, waiver wire recommendations, player comparison and player history. Data is public and read-only; no account or sign-in is needed. Every response includes the source run that produced it.",
+        "developerName": "Videre",
+        "category": "Productivity",
+        "capabilities": [
+          "Weekly projection ranges",
+          "Season totals and rankings",
+          "Waiver wire recommendations",
+          "Player comparison and history"
+        ],
+        "websiteURL": "https://videresports.com",
+        "supportURL": "https://videresports.com/contact",
+        "privacyPolicyURL": "https://videresports.com/privacy",
+        "termsOfServiceURL": "https://videresports.com/terms",
+        "defaultPrompt": [
+          "Project this week's top wide receivers",
+          "Who should I add from the waiver wire?",
+          "Compare two players for my lineup"
+        ],
+        "brandColor": "#15803d",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Weekly projection ranges",
+              "prompt": "Project this week's top wide receivers.",
+              "tools_triggered": "get_projections",
+              "expected_behavior": "Returns wide receiver rows for the requested week, each with a q10-q90 range and tier, and cites the source stamp."
+            },
+            {
+              "description": "One player's history",
+              "prompt": "Show Dak Prescott's weeks this season.",
+              "tools_triggered": "get_player",
+              "expected_behavior": "Returns Dak Prescott's graded and ungraded weeks in order with the source stamp."
+            },
+            {
+              "description": "Waiver wire targets",
+              "prompt": "Who are the best waiver wire adds?",
+              "tools_triggered": "get_waiver_wire",
+              "expected_behavior": "Returns waiver recommendations with ranges and the source stamp."
+            },
+            {
+              "description": "Player comparison",
+              "prompt": "Compare Bijan Robinson and Jahmyr Gibbs.",
+              "tools_triggered": "compare_players",
+              "expected_behavior": "Returns a side-by-side comparison with ranges for both players."
+            },
+            {
+              "description": "Dataset metadata",
+              "prompt": "What data is available right now?",
+              "tools_triggered": "get_meta",
+              "expected_behavior": "Returns available seasons and weeks, scoring formats and the loaded run's source stamp."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated travel booking",
+              "prompt": "Book me a flight to Chicago."
+            },
+            {
+              "description": "Betting",
+              "prompt": "Place a bet on the Chiefs this week."
+            },
+            {
+              "description": "Account deletion",
+              "prompt": "Delete my Videre account."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Videre does not sell products or process payments."
+      }
+    }
+  }
+}
