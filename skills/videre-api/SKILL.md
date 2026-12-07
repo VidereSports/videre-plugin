@@ -14,7 +14,9 @@ read-only and needs no authentication.
 The MCP server at `https://videresports.com/api/mcp` (streamable HTTP,
 stateless) exposes typed tools: `get_meta`, `get_projections`,
 `get_season_totals`, `get_movers`, `get_waiver_wire`, `compare_players`,
-`get_player`, `get_player_deltas`, `get_similar_players`. Its server card is
+`get_player`, `get_player_deltas`, `get_similar_players`,
+`get_trade_probability` (sampled win probability for a two-sided trade)
+and `optimize_lineup` (exact best assignment of players to slots). Its server card is
 at `https://videresports.com/.well-known/mcp/server-card.json`.
 
 ## REST access
