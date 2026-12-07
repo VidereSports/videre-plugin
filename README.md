@@ -46,7 +46,13 @@ stateless, no authentication). There is no Videre-specific protocol to
 implement: any client that speaks MCP over streamable HTTP works.
 
 - **Claude Code** — install this plugin, or copy `.mcp.json` into a
-  project (`"type": "http"` remote server).
+  project (`"type": "http"` remote server). The repo doubles as a local
+  marketplace:
+
+  ```bash
+  claude plugin marketplace add /path/to/videre-plugin
+  claude plugin install videre-football@videre
+  ```
 - **OpenCode** — add to `opencode.json` (v2 shape; on OpenCode 1.x the
   `servers` level is absent):
 
