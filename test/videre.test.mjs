@@ -84,17 +84,17 @@ test("bridge forwards initialize, tools/list and tools/call", async () => {
  * Author: Dylan Drummey
  * Created: 2026-12-06
  * Last updated: 2026-12-06
- * Description: Harness registration cases for videre-connect: JSON and JSONC
+ * Description: Harness registration cases for videre-harness: JSON and JSONC
  * edits that keep unrelated settings, TOML section edits, skill install and
  * staleness, undetected harnesses, and the --check exit code.
  */
 
 
-const CONNECT_BIN = fileURLToPath(new URL("../bin/videre-connect.js", import.meta.url));
+const HARNESS_BIN = fileURLToPath(new URL("../bin/videre-harness.js", import.meta.url));
 const TEST_ENDPOINT = "https://example.test/api/mcp";
 
 function harnessHome() {
-  const homeDirectory = mkdtempSync(join(tmpdir(), "videre-connect-"));
+  const homeDirectory = mkdtempSync(join(tmpdir(), "videre-harness-"));
   for (const directory of [
     ".claude",
     ".codex",
@@ -200,7 +200,7 @@ test("installs the skill, reports it stale when edited, and restores it", () => 
 });
 
 test("skips a harness that is not installed and never creates its config", () => {
-  const homeDirectory = mkdtempSync(join(tmpdir(), "videre-connect-empty-"));
+  const homeDirectory = mkdtempSync(join(tmpdir(), "videre-harness-empty-"));
   mkdirSync(join(homeDirectory, ".codex"));
   const catalog = buildHarnessCatalog({ homeDirectory, platform: "darwin" });
   const codex = new HarnessRegistration(catalog.find((harness) => harness.name === "codex"), {
@@ -231,12 +231,12 @@ test("--check exits 1 while a harness is missing and 0 after registering it", ()
 
   const before = spawnSync(
     process.execPath,
-    [CONNECT_BIN, "--check", "--harness", "claude-code"],
+    [HARNESS_BIN, "--check", "--harness", "claude-code"],
     { env: environment, encoding: "utf8" },
   );
   assert.equal(before.status, 1);
 
-  const register = spawnSync(process.execPath, [CONNECT_BIN, "--harness", "claude-code"], {
+  const register = spawnSync(process.execPath, [HARNESS_BIN, "--harness", "claude-code"], {
     env: environment,
     encoding: "utf8",
   });
@@ -244,7 +244,7 @@ test("--check exits 1 while a harness is missing and 0 after registering it", ()
 
   const after = spawnSync(
     process.execPath,
-    [CONNECT_BIN, "--check", "--harness", "claude-code"],
+    [HARNESS_BIN, "--check", "--harness", "claude-code"],
     { env: environment, encoding: "utf8" },
   );
   assert.equal(after.status, 0);
