@@ -1,0 +1,51 @@
+name: Publish MCP Registry
+
+# Publishes the hosted server's metadata in server.json to the official
+# MCP Registry. The com.videresports namespace is proved by the domain key:
+# the public proof lives at
+# https://videresports.com/.well-known/mcp-registry-auth (videre-client) and
+# the private key is the MCP_PRIVATE_KEY repository secret.
+#
+# A tag also stamps server.json with the tag's version, so a release only
+# needs `git tag v<version> && git push --tags`.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stamp the version from the tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          node -e '
+            const fs = require("fs");
+            const entry = JSON.parse(fs.readFileSync("server.json", "utf8"));
+            entry.version = process.argv[1];
+            for (const item of entry.packages || []) item.version = process.argv[1];
+            fs.writeFileSync("server.json", JSON.stringify(entry, null, 2) + "\n");
+          ' "$version"
+
+      - name: Install mcp-publisher
+        run: |
+          curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          sudo mv mcp-publisher /usr/local/bin/
+
+      - name: Validate server.json
+        run: mcp-publisher validate
+
+      - name: Log in with the domain key
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_PRIVATE_KEY }}
+        run: mcp-publisher login http --domain videresports.com --private-key "$MCP_PRIVATE_KEY"
+
+      - name: Publish
+        run: mcp-publisher publish

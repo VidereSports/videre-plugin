@@ -47,7 +47,7 @@ Key endpoints:
   collapse them to a single point estimate or rank on the median alone
   without saying so.
 - Every numbers-bearing response carries its source stamp (for example
-  `database_published_at` and the pipeline version). Cite that stamp when
+  `database_published_at` and `source_as_of`). Cite that stamp when
   an answer depends on freshness, and re-check `/api/meta` rather than
   assuming the current week.
 - Data is republished weekly around games; last week's rows are history,
@@ -55,6 +55,15 @@ Key endpoints:
 - `POST /api/ask` is the website's streaming question-answering form,
   rate-limited per caller. Prefer the data endpoints above for numbers;
   do not use Ask as a scraping path.
+
+## Common questions
+
+- Start/sit: `get_projections` for the week, filtered by position or team.
+- Waivers: `get_waiver_wire` for pickup candidates.
+- Trades: `get_trade_probability` with both sides' player ids.
+- Lineups: `optimize_lineup` with players and slots.
+- Player outlook: `get_player`, `get_player_deltas`, `get_similar_players`.
+- Rankings: `get_season_totals`, and `/api/ros` for rest of season.
 
 ## Example
 
