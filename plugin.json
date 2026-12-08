@@ -9,7 +9,7 @@
   },
   "homepage": "https://videresports.com",
   "repository": "https://github.com/VidereSports/videre-plugin",
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "keywords": ["nfl", "fantasy-football", "projections", "mcp"],
   "extensions": {
     "com.openai": {

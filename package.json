@@ -30,5 +30,6 @@
   "scripts": {
     "test": "node --test"
   },
-  "mcpName": "com.videresports/videre-mcp"
+  "mcpName": "com.videresports/videre-mcp",
+  "license": "AGPL-3.0-only"
 }
