@@ -1,10 +1,10 @@
-# Videre plugin
+# VIDERE PLUGIN
 
 Agent packaging for the Videre API: the hosted MCP server at
 `https://videresports.com/api/mcp`, the `videre-api` skill, and a connector
 that installs both. No server code lives here.
 
-## Connect
+## CONNECT
 
 ```bash
 videre-connect          # every detected harness
@@ -21,7 +21,7 @@ The endpoint is stateless streamable HTTP with no authentication, so any
 MCP client works. Claude Desktop is stdio-only and points at the
 `videre-mcp` bridge from this installation.
 
-## Other clients
+## OTHER CLIENTS
 
 - **Claude Code**: copy `.mcp.json` into a project, or use this repo as a
   marketplace: `claude plugin marketplace add <path>` then
@@ -38,7 +38,7 @@ MCP client works. Claude Desktop is stdio-only and points at the
 - **Anything else**: point it at the URL with streamable HTTP. A bare
   `tools/list` works without an `initialize` handshake.
 
-## Contents
+## CONTENTS
 
 - `.mcp.json`, `.claude-plugin/{plugin,marketplace}.json`: Claude Code
   registration, plugin and local marketplace.
@@ -50,7 +50,7 @@ MCP client works. Claude Desktop is stdio-only and points at the
 - `plugin.json`, `mcp.json`, `server.json`: OpenAI Agent Plugins and MCP
   Registry manifests.
 
-## Docs
+## DOCS
 
 [api-docs.html](https://videresports.com/api-docs.html) ·
 [OpenAPI](https://videresports.com/.well-known/openapi.json) ·
