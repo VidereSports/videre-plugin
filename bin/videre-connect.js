@@ -12,8 +12,11 @@ import { homedir } from "node:os";
 import process from "node:process";
 import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
-import { buildHarnessCatalog, VIDERE_MCP_ENDPOINT } from "../src/harness-catalog.js";
-import { HarnessRegistration } from "../src/harness-registration.js";
+import {
+  buildHarnessCatalog,
+  HarnessRegistration,
+  VIDERE_MCP_ENDPOINT,
+} from "../src/harness.js";
 
 const USAGE = `Usage: videre-connect [options]
 
