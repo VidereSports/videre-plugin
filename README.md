@@ -1,14 +1,14 @@
 # VIDERE PLUGIN
 
 Agent packaging for the Videre API: the hosted MCP server at
-`https://videresports.com/api/mcp`, the `videre-api` skill, and a connector
+`https://videresports.com/api/mcp`, the `videre-api` skill, and a command
 that installs both. No server code lives here.
 
-## CONNECT
+## HARNESS
 
 ```bash
-videre-connect          # every detected harness
-videre-connect --check  # report missing or stale entries; exit 1
+videre-harness          # every detected harness
+videre-harness --check  # report missing or stale entries; exit 1
 ```
 
 Covers Claude Code, Codex, OpenCode, Cursor, VS Code, Gemini CLI,
@@ -46,7 +46,7 @@ MCP client works. Claude Desktop is stdio-only and points at the
   (q10-q90), never bare point estimates; cite the source stamp on every
   numbers-bearing answer.
 - `bin/videre-mcp.js`: stdio bridge, published as `videre-mcp`.
-- `bin/videre-connect.js`: the harness connector.
+- `bin/videre-harness.js`: the harness command.
 - `plugin.json`, `mcp.json`, `server.json`: OpenAI Agent Plugins and MCP
   Registry manifests.
 

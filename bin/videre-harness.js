@@ -18,7 +18,7 @@ import {
   VIDERE_MCP_ENDPOINT,
 } from "../src/harness.js";
 
-const USAGE = `Usage: videre-connect [options]
+const USAGE = `Usage: videre-harness [options]
 
 Registers the Videre MCP server and the videre-api skill in every detected
 agent harness.
