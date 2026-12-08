@@ -1,6 +1,6 @@
 {
   "name": "videre-mcp",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Stdio bridge to the public Videre MCP server (streamable HTTP) and a connector that registers the server and skill in every agent harness.",
   "type": "module",
   "bin": {
@@ -29,5 +29,6 @@
   },
   "scripts": {
     "test": "node --test"
-  }
+  },
+  "mcpName": "com.videresports/videre-mcp"
 }
