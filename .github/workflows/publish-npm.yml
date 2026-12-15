@@ -25,4 +25,7 @@ jobs:
           node-version: 22
           registry-url: "https://registry.npmjs.org"
       - run: npm install -g npm@latest
-      - run: npm publish --provenance --access public
+      # --tag latest is explicit on every publish: a stray 2.0.0 in the
+      # registry history is higher than the 1.1.x line, so npm refuses to
+      # apply the latest tag implicitly.
+      - run: npm publish --provenance --access public --tag latest
