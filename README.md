@@ -1,5 +1,9 @@
 # VIDERE PLUGIN
 
+[![npm](https://img.shields.io/npm/v/videre-mcp)](https://www.npmjs.com/package/videre-mcp)
+[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.videresports%2Fvidere--mcp-blue)](https://registry.modelcontextprotocol.io/servers/com.videresports/videre-mcp)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-green)](LICENSE)
+
 Agent packaging for the Videre API: the hosted MCP server at
 `https://videresports.com/api/mcp`, the `videre-api` skill, and a command
 that installs both. No server code lives here.
@@ -38,6 +42,42 @@ MCP client works. Claude Desktop is stdio-only and points at the
 - **Anything else**: point it at the URL with streamable HTTP. A bare
   `tools/list` works without an `initialize` handshake.
 
+## TOOLS
+
+The hosted server exposes eleven read-only tools. Projections always come
+back as q10-q90 ranges with tiers and a source stamp.
+
+| Tool | What it answers |
+| --- | --- |
+| `get_meta` | Seasons, weeks, scoring formats and the source stamp — call first |
+| `get_projections` | One week of tiered ranges, highest first |
+| `get_season_totals` | Season-long totals per player |
+| `get_movers` | Largest week-over-week projection changes |
+| `get_waiver_wire` | Pickup candidates at or below a rostered-percentage cap |
+| `compare_players` | Head-to-head comparison in one week |
+| `get_player` | Every graded and ungraded week for one player |
+| `get_player_deltas` | Real week-over-week movement for one player |
+| `get_similar_players` | Closest play-style comparisons for a player-week |
+| `get_trade_probability` | Win probability for a two-sided trade |
+| `optimize_lineup` | Best assignment of players to lineup slots |
+
+One markdown resource template is also exposed:
+`videre://players/{player_id}` renders a single player's weekly ranges as
+markdown with the source stamp and the canonical player page link.
+
+## TROUBLESHOOTING
+
+- **Rate limits:** refusals name the retry delay (1 second for reads, 2
+  seconds for heavy tools; REST sends a `Retry-After` header). Wait that
+  long once and retry with a smaller request instead of hammering.
+- **Stdio bridge:** logs go to stderr only, stdout is the MCP wire. The
+  bridge connects lazily on the first request and retries on later ones,
+  so a momentarily unreachable endpoint no longer kills the process at
+  spawn. Point it elsewhere with the endpoint argument or
+  `VIDERE_MCP_URL`.
+- **No authentication:** the endpoint is public and read-only. Clients
+  that insist on an auth header can send none; never put tokens in URLs.
+
 ## CONTENTS
 
 - `.mcp.json`, `.claude-plugin/{plugin,marketplace}.json`: Claude Code
@@ -61,3 +101,8 @@ MCP client works. Claude Desktop is stdio-only and points at the
 The skill is also served at
 `https://videresports.com/.well-known/agent-skills/videre-api/SKILL.md`,
 indexed at `.../agent-skills/index.json`. Keep the copies in sync.
+
+## PUBLIC LISTINGS
+
+- [MCP Registry](https://registry.modelcontextprotocol.io/servers/com.videresports/videre-mcp) — `com.videresports/videre-mcp`, remote and npm package entries with the brand icon.
+- [npm](https://www.npmjs.com/package/videre-mcp) — the stdio bridge package, published by trusted publishing with provenance.

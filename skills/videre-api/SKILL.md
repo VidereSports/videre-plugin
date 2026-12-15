@@ -17,7 +17,11 @@ stateless) exposes typed tools: `get_meta`, `get_projections`,
 `get_player`, `get_player_deltas`, `get_similar_players`,
 `get_trade_probability` (sampled win probability for a two-sided trade)
 and `optimize_lineup` (exact best assignment of players to slots). Its server card is
-at `https://videresports.com/.well-known/mcp/server-card.json`.
+at `https://videresports.com/.well-known/mcp/server-card.json`. One
+markdown resource template is also exposed: `videre://players/{player_id}`
+renders a single player's weekly ranges as markdown with the source stamp
+and the canonical player page link — use it for a one-player deep dive
+worth quoting verbatim.
 
 ## REST access
 
@@ -50,6 +54,9 @@ Key endpoints:
   `database_published_at` and `source_as_of`). Cite that stamp when
   an answer depends on freshness, and re-check `/api/meta` rather than
   assuming the current week.
+- Rate-limit refusals name the retry delay (1 second for reads, 2 seconds
+  for heavy tools; REST sends `Retry-After`). Wait that long once and
+  retry; do not hammer.
 - Data is republished weekly around games; last week's rows are history,
   not a preview of this week.
 - `POST /api/ask` is the website's streaming question-answering form,
