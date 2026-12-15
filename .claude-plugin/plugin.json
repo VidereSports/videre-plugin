@@ -1,5 +1,5 @@
 {
   "name": "videre-football",
   "description": "Videre NFL projections, rankings and player data (read-only MCP server plus API skill).",
-  "version": "1.1.0"
+  "version": "1.1.4"
 }
