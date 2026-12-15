@@ -9,9 +9,14 @@
 //
 // Usage: videre-mcp [endpoint-url]
 //   endpoint defaults to $VIDERE_MCP_URL, then
-//   https://videresports.com/api/mcp. Logs go to stderr only; stdout is
-//   the MCP wire.
+//   https://videresports.com/api/mcp.
+//   --help and --version print and exit without connecting.
+// Logs go to stderr only; stdout is the MCP wire. The upstream connection
+// opens lazily on the first forwarded request and is retried on later
+// requests, so the bridge still starts when the endpoint is momentarily
+// unreachable instead of dying at spawn time.
 
+import { readFileSync } from "node:fs";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
@@ -27,41 +32,79 @@ import {
   ReadResourceRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 
+const { version } = JSON.parse(
+  readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+);
+
+if (process.argv[2] === "--help" || process.argv[2] === "-h") {
+  console.log(
+    "Usage: videre-mcp [endpoint-url]\n\n" +
+      "Stdio bridge to the public Videre MCP server.\n" +
+      "The endpoint defaults to $VIDERE_MCP_URL, then\n" +
+      "https://videresports.com/api/mcp.",
+  );
+  process.exit(0);
+}
+if (process.argv[2] === "--version" || process.argv[2] === "-v") {
+  console.log(version);
+  process.exit(0);
+}
+
 const endpoint =
   process.argv[2] ||
   process.env.VIDERE_MCP_URL ||
   "https://videresports.com/api/mcp";
 
-const client = new Client({ name: "videre-mcp-bridge", version: "1.0.0" });
-try {
-  await client.connect(new StreamableHTTPClientTransport(new URL(endpoint)));
-} catch (error) {
-  console.error(`videre-mcp: could not connect to ${endpoint}: ${error.message}`);
-  process.exit(1);
+let upstream = null;
+let connecting = null;
+
+async function connectUpstream() {
+  if (upstream) return upstream;
+  connecting ??= (async () => {
+    const candidate = new Client({ name: "videre-mcp-bridge", version });
+    await candidate.connect(
+      new StreamableHTTPClientTransport(new URL(endpoint)),
+    );
+    upstream = candidate;
+    console.error(`videre-mcp: connected to ${endpoint}`);
+    return candidate;
+  })();
+  try {
+    return await connecting;
+  } catch (error) {
+    connecting = null;
+    console.error(
+      `videre-mcp: could not connect to ${endpoint}: ${error.message}`,
+    );
+    throw error;
+  }
 }
 
 const server = new Server(
-  { name: "videre", version: "1.0.0" },
+  { name: "videre", version },
   { capabilities: { tools: {}, resources: {}, prompts: {} } },
 );
-server.setRequestHandler(ListToolsRequestSchema, async () => client.listTools());
+server.onerror = (error) => console.error(`videre-mcp: ${error.message}`);
+server.setRequestHandler(ListToolsRequestSchema, async () =>
+  (await connectUpstream()).listTools(),
+);
 server.setRequestHandler(CallToolRequestSchema, async (request) =>
-  client.callTool(request.params),
+  (await connectUpstream()).callTool(request.params),
 );
 server.setRequestHandler(ListResourcesRequestSchema, async () =>
-  client.listResources(),
+  (await connectUpstream()).listResources(),
 );
 server.setRequestHandler(ListResourceTemplatesRequestSchema, async () =>
-  client.listResourceTemplates(),
+  (await connectUpstream()).listResourceTemplates(),
 );
 server.setRequestHandler(ReadResourceRequestSchema, async (request) =>
-  client.readResource(request.params),
+  (await connectUpstream()).readResource(request.params),
 );
 server.setRequestHandler(ListPromptsRequestSchema, async () =>
-  client.listPrompts(),
+  (await connectUpstream()).listPrompts(),
 );
 server.setRequestHandler(GetPromptRequestSchema, async (request) =>
-  client.getPrompt(request.params),
+  (await connectUpstream()).getPrompt(request.params),
 );
 server.setRequestHandler(PingRequestSchema, async () => ({}));
 

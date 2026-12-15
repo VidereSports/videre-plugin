@@ -80,10 +80,32 @@ test("bridge forwards initialize, tools/list and tools/call", async () => {
   }
 });
 
+test("bridge --version and --help exit without connecting", () => {
+  const version = JSON.parse(
+    readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+  ).version;
+  for (const [flag, expected] of [
+    ["--version", version],
+    ["-v", version],
+    ["--help", "Usage: videre-mcp"],
+    ["-h", "Usage: videre-mcp"],
+  ]) {
+    const result = spawnSync(process.execPath, ["bin/videre-mcp.js", flag], {
+      encoding: "utf8",
+      timeout: 10000,
+    });
+    assert.equal(result.status, 0, result.stderr);
+    assert.ok(
+      result.stdout.includes(expected),
+      `${flag} printed ${JSON.stringify(result.stdout)}`,
+    );
+  }
+});
+
 /**
  * Author: Dylan Drummey
  * Created: 2026-12-06
- * Last updated: 2026-12-06
+ * Last updated: 2026-12-15
  * Description: Harness registration cases for videre-harness: JSON and JSONC
  * edits that keep unrelated settings, TOML section edits, skill install and
  * staleness, undetected harnesses, and the --check exit code.
