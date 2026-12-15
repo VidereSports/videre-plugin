@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "videre": {
+      "type": "http",
+      "url": "https://videresports.com/api/mcp"
+    }
+  }
+}
