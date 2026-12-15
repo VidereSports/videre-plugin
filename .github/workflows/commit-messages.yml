@@ -1,0 +1,90 @@
+name: Commit Messages
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  commit-messages:
+    if: github.event.action != 'closed'
+    name: Commit Messages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reject forbidden trailers in pushed commits
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          python3 - <<'PYEOF'
+          import os
+          import re
+          import subprocess
+          import sys
+
+          def is_commit(revision):
+              checked = subprocess.run(
+                  ["git", "rev-parse", "--verify", "-q", revision + "^{commit}"],
+                  capture_output=True,
+              )
+              return checked.returncode == 0
+
+          base_sha = os.environ.get("BASE_SHA", "")
+          revision_range = "HEAD"
+          if base_sha and base_sha != "0" * 40 and is_commit(base_sha):
+              revision_range = base_sha + "..HEAD"
+          log_output = subprocess.run(
+              [
+                  "git",
+                  "log",
+                  "--format=%H%x1f%an%x1f%ae%x1f%cn%x1f%ce%x1f%B%x1e",
+                  revision_range,
+              ],
+              capture_output=True,
+              text=True,
+              check=True,
+          ).stdout
+          forbidden_line_patterns = [
+              re.compile(r"^\s*Co-[A]uthored-[B]y:\s*.*C[l]aude\b.*$", re.IGNORECASE),
+              re.compile(r"^\s*Co-[A]uthored-[B]y:\s*.*@anth[r]opic\.com.*$", re.IGNORECASE),
+              re.compile(r"^\s*C[l]aude-[A-Za-z0-9-]*:\s*", re.IGNORECASE),
+              re.compile(r"Generated (with|b[y])\b.*C[l]aude\b.*$", re.IGNORECASE),
+          ]
+          forbidden_email_pattern = re.compile(r"@anth[r]opic\.com$", re.IGNORECASE)
+          forbidden_name_pattern = re.compile(r"^C[l]aude$", re.IGNORECASE)
+          has_forbidden_trailer = False
+          for record in log_output.split("\x1e"):
+              fields = record.lstrip("\n").split("\x1f", 5)
+              if len(fields) < 6:
+                  continue
+              commit_sha = fields[0].strip()
+              author_name, author_email = fields[1], fields[2]
+              committer_name, committer_email = fields[3], fields[4]
+              commit_message = fields[5]
+              has_forbidden_identity = bool(
+                  forbidden_email_pattern.search(author_email)
+                  or forbidden_email_pattern.search(committer_email)
+                  or forbidden_name_pattern.match(author_name.strip())
+                  or forbidden_name_pattern.match(committer_name.strip())
+              )
+              has_forbidden_line = any(
+                  pattern.search(line)
+                  for line in commit_message.splitlines()
+                  for pattern in forbidden_line_patterns
+              )
+              if has_forbidden_identity or has_forbidden_line:
+                  print(f"::error::Forbidden author trailer in commit {commit_sha}")
+                  has_forbidden_trailer = True
+          sys.exit(1 if has_forbidden_trailer else 0)
+          PYEOF
