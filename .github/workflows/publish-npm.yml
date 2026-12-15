@@ -28,4 +28,7 @@ jobs:
       # --tag latest is explicit on every publish: a stray 2.0.0 in the
       # registry history is higher than the 1.1.x line, so npm refuses to
       # apply the latest tag implicitly.
-      - run: npm publish --provenance --access public --tag latest
+      # No --provenance: Sigstore attestation only supports public source
+      # repositories and this repo is private (npm E422). OIDC trusted
+      # publishing itself works unchanged.
+      - run: npm publish --access public --tag latest
