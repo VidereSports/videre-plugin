@@ -1,0 +1,34 @@
+name: Publish npm
+
+# Publishes videre-mcp via npm trusted publishing (OIDC): no stored token.
+# The package's trusted publisher settings on npmjs.com must name this repo
+# and this workflow file (no environment). A release is one tag, v<version>:
+# it also runs the MCP Registry publish (publish-registry.yml) with the same
+# version stamp, so bump package.json + server.json together first.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: "https://registry.npmjs.org"
+      - run: npm install -g npm@latest
+      # --tag latest is explicit on every publish: a stray 2.0.0 in the
+      # registry history is higher than the 1.1.x line, so npm refuses to
+      # apply the latest tag implicitly.
+      # Provenance is signed (this repository is public; Sigstore only
+      # supports public source repositories). OIDC trusted publishing
+      # means no stored npm token is involved.
+      - run: npm publish --provenance --access public --tag latest
