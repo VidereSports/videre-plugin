@@ -15,8 +15,10 @@ The MCP server at `https://videresports.com/api/mcp` (streamable HTTP,
 stateless) exposes typed tools: `get_meta`, `get_projections`,
 `get_season_totals`, `get_movers`, `get_waiver_wire`, `compare_players`,
 `get_player`, `get_player_deltas`, `get_similar_players`,
-`get_trade_probability` (sampled win probability for a two-sided trade)
-and `optimize_lineup` (exact best assignment of players to slots). Its server card is
+`get_trade_probability` (sampled win probability for a two-sided trade),
+`optimize_lineup` (exact best assignment of players to slots) and
+`search_players` (resolve a name fragment to the player ids the other
+tools take). Its server card is
 at `https://videresports.com/.well-known/mcp/server-card.json`. One
 markdown resource template is also exposed: `videre://players/{player_id}`
 renders a single player's weekly ranges as markdown with the source stamp
@@ -42,8 +44,8 @@ Key endpoints:
 - `GET /api/waiver` — waiver wire recommendations.
 - `GET /api/compare` — head-to-head player comparison.
 - `GET /api/players/{player_id}?season=2026` — one player's weekly rows.
-  Player ids look like `00-0031234`; find them via `get_projections`
-  filtered by position or team.
+  Player ids look like `00-0031234`; resolve a name with `search_players`
+  (or `get_projections` filtered by position or team).
 
 ## Rules for using the numbers
 
