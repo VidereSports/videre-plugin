@@ -1,8 +1,16 @@
-# VIDERE PLUGIN
+<h1 align="center">Videre Plugin</h1>
 
-[![npm](https://img.shields.io/npm/v/videre-mcp)](https://www.npmjs.com/package/videre-mcp)
-[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.videresports%2Fvidere--mcp-blue)](https://registry.modelcontextprotocol.io/servers/com.videresports/videre-mcp)
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-green)](LICENSE)
+<p align="center"><img src="https://raw.githubusercontent.com/VidereSports/videre-plugin/main/.github/assets/banner.svg" alt="Videre Plugin" width="100%"></p>
+
+<div align="center">
+
+<p>
+<a href="https://www.npmjs.com/package/videre-mcp"><img src="https://img.shields.io/npm/v/videre-mcp" alt="npm"></a>
+<a href="https://registry.modelcontextprotocol.io/servers/com.videresports/videre-mcp"><img src="https://img.shields.io/badge/MCP%20Registry-com.videresports%2Fvidere--mcp-blue" alt="MCP Registry"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL%20v3-green" alt="License: AGPL v3"></a>
+</p>
+
+</div>
 
 Agent packaging for the Videre API: the hosted MCP server at
 `https://videresports.com/api/mcp`, the `videre-api` skill, and a command
