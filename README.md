@@ -28,8 +28,8 @@ MCP client works. Claude Desktop is stdio-only and points at the
 ## OTHER CLIENTS
 
 - **Claude Code**: copy `.mcp.json` into a project, or use this repo as a
-  marketplace: `claude plugin marketplace add <path>` then
-  `claude plugin install videre-football@videre`.
+  marketplace: `claude plugin marketplace add VidereSports/videre-plugin`
+  then `claude plugin install videre-football@videre`.
 - **OpenCode** (`opencode.json`; the `servers` level is gone on 1.x):
   `"mcp": {"servers": {"videre": {"type": "remote", "url":
   "https://videresports.com/api/mcp", "oauth": false}}}`
