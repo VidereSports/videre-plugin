@@ -1,11 +1,11 @@
 ---
 name: videre-api
-description: Use the Videre public API or MCP server for NFL fantasy projections, rankings, waivers, player comparisons and season totals. Use when an answer needs current projection ranges, floors/ceilings, or a player's outlook — projections are ranges (q10-q90), never bare point estimates.
+description: Use the Videre public API or MCP server for NFL fantasy projections, rankings, waivers, player comparisons and season totals. Use when an answer needs current projection floors and ceilings, or a player's outlook. Projections are floor, projection and ceiling, never bare point estimates.
 ---
 
 # Videre API
 
-Videre publishes NFL fantasy projections as ranges with a floor and ceiling
+Videre publishes NFL fantasy projections as a floor, a projection and a ceiling
 for every player, plus rest-of-season rankings. The data is public,
 read-only and needs no authentication.
 
@@ -21,7 +21,7 @@ stateless) exposes typed tools: `get_meta`, `get_projections`,
 tools take). Its server card is
 at `https://videresports.com/.well-known/mcp/server-card.json`. One
 markdown resource template is also exposed: `videre://players/{player_id}`
-renders a single player's weekly ranges as markdown with the source stamp
+renders a single player's weekly projections as markdown with the source stamp
 and the canonical player page link — use it for a one-player deep dive
 worth quoting verbatim.
 
@@ -49,7 +49,7 @@ Key endpoints:
 
 ## Rules for using the numbers
 
-- Projections are ranges (q10, q25, q50, q75, q90) with tiers. Never
+- Projections are quantiles (q10, q25, q50, q75, q90) with tiers. Never
   collapse them to a single point estimate or rank on the median alone
   without saying so.
 - Every numbers-bearing response carries its source stamp (for example

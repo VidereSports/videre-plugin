@@ -53,12 +53,12 @@ MCP client works. Claude Desktop is stdio-only and points at the
 ## TOOLS
 
 The hosted server exposes eleven read-only tools. Projections always come
-back as q10-q90 ranges with tiers and a source stamp.
+back as a floor, projection and ceiling with tiers and a source stamp.
 
 | Tool | What it answers |
 | --- | --- |
 | `get_meta` | Seasons, weeks, scoring formats and the source stamp — call first |
-| `get_projections` | One week of tiered ranges, highest first |
+| `get_projections` | One week of tiered projections, highest first |
 | `get_season_totals` | Season-long totals per player |
 | `get_movers` | Largest week-over-week projection changes |
 | `get_waiver_wire` | Pickup candidates at or below a rostered-percentage cap |
@@ -70,7 +70,7 @@ back as q10-q90 ranges with tiers and a source stamp.
 | `optimize_lineup` | Best assignment of players to lineup slots |
 
 One markdown resource template is also exposed:
-`videre://players/{player_id}` renders a single player's weekly ranges as
+`videre://players/{player_id}` renders a single player's weekly projections as
 markdown with the source stamp and the canonical player page link.
 
 ## TROUBLESHOOTING
@@ -90,8 +90,8 @@ markdown with the source stamp and the canonical player page link.
 
 - `.mcp.json`, `.claude-plugin/{plugin,marketplace}.json`: Claude Code
   registration, plugin and local marketplace.
-- `skills/videre-api/SKILL.md`: how to use the tools. Projections are ranges
-  (q10-q90), never bare point estimates; cite the source stamp on every
+- `skills/videre-api/SKILL.md`: how to use the tools. Projections are a floor,
+  projection and ceiling, never bare point estimates; cite the source stamp on every
   numbers-bearing answer.
 - `bin/videre-mcp.js`: stdio bridge, published as `videre-mcp`.
 - `bin/videre-harness.js`: the harness command.
