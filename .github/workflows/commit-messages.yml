@@ -26,6 +26,8 @@ jobs:
       - name: Reject forbidden trailers in pushed commits
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
         run: |
           python3 - <<'PYEOF'
           import os
@@ -85,6 +87,13 @@ jobs:
               )
               if has_forbidden_identity or has_forbidden_line:
                   print(f"::error::Forbidden author trailer in commit {commit_sha}")
+                  has_forbidden_trailer = True
+          pr_text = "\n".join(
+              [os.environ.get("PR_TITLE", ""), os.environ.get("PR_BODY", "")]
+          )
+          for line in pr_text.splitlines():
+              if any(pattern.search(line) for pattern in forbidden_line_patterns):
+                  print("::error::Forbidden author trailer in the pull request title or body")
                   has_forbidden_trailer = True
           sys.exit(1 if has_forbidden_trailer else 0)
           PYEOF
