@@ -1,6 +1,6 @@
 <h1 align="center">Videre Plugin</h1>
 
-<p align="center"><img src="https://raw.githubusercontent.com/VidereSports/videre-plugin/main/.github/assets/banner.svg" alt="Videre Plugin" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/VidereSports/videre-plugin/main/assets/banner.svg" alt="Videre Plugin" width="100%"></p>
 
 <div align="center">
 
