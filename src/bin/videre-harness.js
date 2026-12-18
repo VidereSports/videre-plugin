@@ -16,7 +16,7 @@ import {
   buildHarnessCatalog,
   HarnessRegistration,
   VIDERE_MCP_ENDPOINT,
-} from "../src/harness.js";
+} from "../harness.js";
 
 const USAGE = `Usage: videre-harness [options]
 
