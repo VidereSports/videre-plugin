@@ -1,0 +1,36 @@
+name: Formatter
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  format:
+    if: github.event.action != 'closed'
+    name: Formatter
+    runs-on: ${{ fromJSON(vars.LIGHT_CHECK_RUNNER) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Use runner caches
+        run: echo "npm_config_cache=$RUNNER_TOOL_CACHE/videre-npm" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check changed files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then BASE_SHA=HEAD^; fi
+          git diff --name-only -z --diff-filter=ACMR "$BASE_SHA" HEAD -- 'src/**/*.js' 'src/**/*.css' | xargs -0 -r npx --yes prettier@3.9.6 --check

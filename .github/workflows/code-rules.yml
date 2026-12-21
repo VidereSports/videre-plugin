@@ -1,0 +1,52 @@
+name: Code Rules
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  enforce:
+    if: github.event.action != 'closed'
+    name: Code Rules
+    runs-on: ${{ fromJSON(vars.LIGHT_CHECK_RUNNER) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ci-python
+        with:
+          python-version: "3.12"
+      - name: Check the checker matches videre-utils main
+        env:
+          GH_TOKEN: ${{ secrets.VIDEREBOT_GITHUB_TOKEN }}
+        run: |
+          canonical="$RUNNER_TEMP/canonical_code_rules.py"
+          if ! curl -fsSL --retry 3 --retry-delay 5 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github.raw" \
+            -o "$canonical" \
+            https://api.github.com/repos/VidereSports/videre-utils/contents/.github/scripts/code_rules.py \
+            || [ ! -s "$canonical" ]; then
+            echo "::error::could not fetch code_rules.py from videre-utils main"
+            exit 1
+          fi
+          if ! cmp -s .github/scripts/code_rules.py "$canonical"; then
+            echo "::error::.github/scripts/code_rules.py differs from videre-utils main; copy it byte for byte"
+            exit 1
+          fi
+      - name: Enforce code rules
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then BASE_SHA=HEAD^; fi
+          python .github/scripts/code_rules.py --base "$BASE_SHA" --head HEAD
