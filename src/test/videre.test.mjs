@@ -16,10 +16,10 @@ import { fileURLToPath } from "node:url";
 import {
   buildHarnessCatalog,
   HarnessRegistration,
-} from "../src/harness.js";
+} from "../harness.js";
 
 test("bridge forwards initialize, tools/list and tools/call", async () => {
-  const child = spawn(process.execPath, ["bin/videre-mcp.js"], {
+  const child = spawn(process.execPath, ["src/bin/videre-mcp.js"], {
     stdio: ["pipe", "pipe", "pipe"],
   });
   const responses = new Map();
@@ -82,7 +82,7 @@ test("bridge forwards initialize, tools/list and tools/call", async () => {
 
 test("bridge --version and --help exit without connecting", () => {
   const version = JSON.parse(
-    readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+    readFileSync(new URL("../../package.json", import.meta.url), "utf8"),
   ).version;
   for (const [flag, expected] of [
     ["--version", version],
@@ -90,7 +90,7 @@ test("bridge --version and --help exit without connecting", () => {
     ["--help", "Usage: videre-mcp"],
     ["-h", "Usage: videre-mcp"],
   ]) {
-    const result = spawnSync(process.execPath, ["bin/videre-mcp.js", flag], {
+    const result = spawnSync(process.execPath, ["src/bin/videre-mcp.js", flag], {
       encoding: "utf8",
       timeout: 10000,
     });

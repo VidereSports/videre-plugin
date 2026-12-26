@@ -33,20 +33,22 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 
 const { version } = JSON.parse(
-  readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+  readFileSync(new URL("../../package.json", import.meta.url), "utf8"),
 );
 
 if (process.argv[2] === "--help" || process.argv[2] === "-h") {
-  console.log(
-    "Usage: videre-mcp [endpoint-url]\n\n" +
+  process.stdout.write(
+    `${
+      "Usage: videre-mcp [endpoint-url]\n\n" +
       "Stdio bridge to the public Videre MCP server.\n" +
       "The endpoint defaults to $VIDERE_MCP_URL, then\n" +
-      "https://videresports.com/api/mcp.",
+      "https://videresports.com/api/mcp."
+    }\n`,
   );
   process.exit(0);
 }
 if (process.argv[2] === "--version" || process.argv[2] === "-v") {
-  console.log(version);
+  process.stdout.write(`${version}\n`);
   process.exit(0);
 }
 
@@ -66,15 +68,15 @@ async function connectUpstream() {
       new StreamableHTTPClientTransport(new URL(endpoint)),
     );
     upstream = candidate;
-    console.error(`videre-mcp: connected to ${endpoint}`);
+    process.stderr.write(`videre-mcp: connected to ${endpoint}\n`);
     return candidate;
   })();
   try {
     return await connecting;
   } catch (error) {
     connecting = null;
-    console.error(
-      `videre-mcp: could not connect to ${endpoint}: ${error.message}`,
+    process.stderr.write(
+      `videre-mcp: could not connect to ${endpoint}: ${error.message}\n`,
     );
     throw error;
   }
@@ -84,7 +86,8 @@ const server = new Server(
   { name: "videre", version },
   { capabilities: { tools: {}, resources: {}, prompts: {} } },
 );
-server.onerror = (error) => console.error(`videre-mcp: ${error.message}`);
+server.onerror = (error) =>
+  process.stderr.write(`videre-mcp: ${error.message}\n`);
 server.setRequestHandler(ListToolsRequestSchema, async () =>
   (await connectUpstream()).listTools(),
 );
