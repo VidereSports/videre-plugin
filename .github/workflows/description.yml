@@ -1,0 +1,77 @@
+name: Description
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  description:
+    if: github.event.pull_request.state == 'open'
+    name: Description
+    runs-on: [self-hosted, ci]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the pull request description against the template
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import os
+          import re
+
+          ISSUE_LINK = re.compile(
+              r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?|refs?):?\s+"
+              r"(?:https://github\.com/VidereSports/videre-app/issues/"
+              r"|VidereSports/videre-app#)\d+",
+              re.IGNORECASE,
+          )
+          EMPTY_LINE = re.compile(r"\s*(?:[-*]\s*(?:\[[ xX]\])?|_No response_)?\s*")
+
+
+          def sections(text):
+              found, fenced = {}, False
+              text = re.sub(r"<!--.*?-->", "", text.replace("\r\n", "\n"), flags=re.S)
+              for line in text.split("\n"):
+                  if line.lstrip().startswith(("```", "~~~")):
+                      fenced = not fenced
+                  if line.startswith("## ") and not fenced:
+                      found.setdefault(line.strip(), [])
+                  elif found:
+                      found[list(found)[-1]].append(line)
+              return found
+
+
+          template = sections(Path(".github/pull_request_template.md").read_text())
+          body = os.environ["PR_BODY"]
+          written = sections(body)
+          problems = [
+              'the section "' + heading + '" is missing'
+              for heading in template
+              if heading not in written
+          ]
+          if not problems and [name for name in written if name in template] != list(template):
+              problems.append("the sections are not in the template's order")
+          problems += [
+              'the section "' + heading + '" is empty'
+              for heading, lines in written.items()
+              if heading in template and all(EMPTY_LINE.fullmatch(line) for line in lines)
+          ]
+          if not ISSUE_LINK.search(body):
+              problems.append(
+                  "no issue is linked; add Closes VidereSports/videre-app#<number>"
+              )
+          for problem in problems:
+              print("::error::" + problem)
+          raise SystemExit(1 if problems else 0)
+          PYTHON

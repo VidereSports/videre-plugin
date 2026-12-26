@@ -1,0 +1,38 @@
+name: Set up CI Python
+description: Create an isolated Python environment without privileged tool-cache writes.
+inputs:
+  python-version:
+    description: Python minor version for this check.
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+      with:
+        version: "0.12.10"
+        enable-cache: false
+    - name: Create CI virtual environment
+      if: runner.environment == 'self-hosted'
+      shell: bash
+      env:
+        CI_PYTHON_VERSION: cpython-${{ inputs.python-version }}-macos-aarch64-none
+      run: |
+        export UV_CACHE_DIR="$RUNNER_TOOL_CACHE/videre-uv"
+        export UV_PYTHON_INSTALL_DIR="$RUNNER_TOOL_CACHE/videre-uv-python"
+        echo "UV_CACHE_DIR=$UV_CACHE_DIR" >> "$GITHUB_ENV"
+        echo "UV_PYTHON_INSTALL_DIR=$UV_PYTHON_INSTALL_DIR" >> "$GITHUB_ENV"
+        if ! uv python find "$CI_PYTHON_VERSION" >/dev/null 2>&1; then
+          uv python install "$CI_PYTHON_VERSION"
+        fi
+        uv venv --clear --seed --python "$CI_PYTHON_VERSION" "$RUNNER_TEMP/js-ci"
+        echo "$RUNNER_TEMP/js-ci/bin" >> "$GITHUB_PATH"
+        echo "VIRTUAL_ENV=$RUNNER_TEMP/js-ci" >> "$GITHUB_ENV"
+    - name: Create hosted CI virtual environment
+      if: runner.environment == 'github-hosted'
+      shell: bash
+      env:
+        CI_PYTHON_VERSION: ${{ inputs.python-version }}
+      run: |
+        uv venv --clear --seed --python "$CI_PYTHON_VERSION" "$RUNNER_TEMP/js-ci"
+        echo "$RUNNER_TEMP/js-ci/bin" >> "$GITHUB_PATH"
+        echo "VIRTUAL_ENV=$RUNNER_TEMP/js-ci" >> "$GITHUB_ENV"
