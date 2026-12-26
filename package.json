@@ -4,13 +4,14 @@
   "description": "Stdio bridge to the public Videre MCP server (streamable HTTP) and a command that registers the server and skill in every agent harness.",
   "type": "module",
   "bin": {
-    "videre-mcp": "./bin/videre-mcp.js",
-    "videre-harness": "./bin/videre-harness.js"
+    "videre-mcp": "./src/bin/videre-mcp.js",
+    "videre-harness": "./src/bin/videre-harness.js"
   },
   "files": [
-    "bin/videre-mcp.js",
-    "bin/videre-harness.js",
-    "src",
+    "src/bin/videre-mcp.js",
+    "src/bin/videre-harness.js",
+    "src/harness.js",
+    "src/assets",
     "skills"
   ],
   "engines": {

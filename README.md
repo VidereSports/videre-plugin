@@ -1,6 +1,6 @@
 <h1 align="center">Videre Plugin</h1>
 
-<p align="center"><img src="https://raw.githubusercontent.com/VidereSports/videre-plugin/main/assets/banner.svg" alt="Videre Plugin" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/VidereSports/videre-plugin/main/src/assets/banner.svg" alt="Videre Plugin" width="100%"></p>
 
 <div align="center">
 
@@ -93,8 +93,10 @@ markdown with the source stamp and the canonical player page link.
 - `skills/videre-api/SKILL.md`: how to use the tools. Projections are a floor,
   projection and ceiling, never bare point estimates; cite the source stamp on every
   numbers-bearing answer.
-- `bin/videre-mcp.js`: stdio bridge, published as `videre-mcp`.
-- `bin/videre-harness.js`: the harness command.
+- `src/bin/videre-mcp.js`: stdio bridge, published as `videre-mcp`.
+- `src/bin/videre-harness.js`: the harness command.
+- `src/harness.js`: the shared harness library; `src/assets/`: listing images;
+  `src/test/videre.test.mjs`: the suite `npm test` runs.
 - `plugin.json`, `mcp.json`, `server.json`: OpenAI Agent Plugins and MCP
   Registry manifests.
 
