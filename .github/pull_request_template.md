@@ -2,7 +2,7 @@
 
 <!-- What changed and why, in a sentence or two. -->
 
-## Test plan
+## Test Plan
 
 <!-- Commands run, or steps taken, to verify this. -->
 
