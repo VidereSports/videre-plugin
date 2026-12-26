@@ -12,7 +12,10 @@ export default [
         setTimeout: "readonly",
       },
     },
-    linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: "error" },
+    linterOptions: {
+      noInlineConfig: true,
+      reportUnusedDisableDirectives: "error",
+    },
     rules: {
       eqeqeq: ["error", "always"],
       "no-console": "error",
