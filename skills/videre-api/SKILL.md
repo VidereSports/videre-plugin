@@ -27,10 +27,7 @@ worth quoting verbatim.
 
 ## REST access
 
-Base URL: `https://videresports.com/api`. Full endpoint list:
-`https://videresports.com/api-docs.html`; machine-readable description:
-`https://videresports.com/.well-known/openapi.json`; API catalog (RFC 9727):
-`https://videresports.com/.well-known/api-catalog`.
+Base URL: `https://videresports.com/api`.
 
 Key endpoints:
 
