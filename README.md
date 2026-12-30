@@ -102,9 +102,6 @@ markdown with the source stamp and the canonical player page link.
 
 ## DOCS
 
-[api-docs.html](https://videresports.com/api-docs.html) ·
-[OpenAPI](https://videresports.com/.well-known/openapi.json) ·
-[API catalog](https://videresports.com/.well-known/api-catalog) ·
 [llms.txt](https://videresports.com/llms.txt) ·
 [server card](https://videresports.com/.well-known/mcp/server-card.json)
 
