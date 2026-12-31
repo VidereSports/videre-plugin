@@ -37,6 +37,18 @@ class Settings:
     production_prefixes: tuple[str, ...] = ("src/", "scripts/")
     config_suffixes: tuple[str, ...] = (".yaml", ".yml", ".toml", ".ini", ".cfg")
     exclusions: tuple[str, ...] = (".github/scripts/code_rules.py",)
+    source_roots: tuple[str, ...] = ("src", "tests", "test", ".github")
+    source_suffixes: tuple[str, ...] = (
+        ".py",
+        ".rs",
+        ".go",
+        ".js",
+        ".mjs",
+        ".cjs",
+        ".jsx",
+        ".ts",
+        ".tsx",
+    )
     entry_points: tuple[str, ...] = ()
     external_api: tuple[str, ...] = ()
     dormant: tuple[dict, ...] = ()
@@ -493,7 +505,6 @@ class CodeRules:
             for name in (
                 "src/main.py",
                 "src/conf/config.yaml",
-                "src/conf/base.yaml",
                 "src/conf/action",
             ):
                 if not (self.root / name).exists():
@@ -522,10 +533,15 @@ class CodeRules:
                 )
 
     def check_config(self, path: Path) -> None:
-        """Require a production configuration file to sit under ``src/conf``."""
+        """Require a production configuration file to sit under ``src/conf``.
+
+        A Rust crate manifest must sit at its crate root, so ``Cargo.toml`` is
+        the crate's build definition rather than configuration.
+        """
         relative = path.relative_to(self.root)
         production = relative.as_posix().startswith(self.settings.production_prefixes)
-        if production and relative.parts[:2] != ("src", "conf"):
+        manifest = relative.name == "Cargo.toml"
+        if production and not manifest and relative.parts[:2] != ("src", "conf"):
             self.add(path, 1, "configuration files must live under src/conf")
 
     def check_directories(self) -> None:
@@ -3626,9 +3642,26 @@ class NameRules:
         return 0
 
     def base_text(self, name: str) -> str | None:
-        """Return the text of a file at the base, or None when the file is new."""
+        """Return the text of a file at the base, or None when the file is new.
+
+        A file that git detects as renamed or moved since the base is read at
+        its old path, so moving a file does not judge its unchanged lines as
+        new names.
+        """
+        statuses = subprocess.run(
+            ["git", "diff", "--name-status", "-M", "-z", self.base],
+            cwd=self.root,
+            check=False,
+            capture_output=True,
+            text=True,
+        ).stdout.split("\0")
+        renamed_from = {
+            statuses[index + 2]: statuses[index + 1]
+            for index, status in enumerate(statuses)
+            if status.startswith("R") and index + 2 < len(statuses)
+        }
         shown = subprocess.run(
-            ["git", "show", f"{self.base}:{name}"],
+            ["git", "show", f"{self.base}:{renamed_from.get(name, name)}"],
             cwd=self.root,
             check=False,
             capture_output=True,
@@ -4046,6 +4079,75 @@ class NameRules:
         self.violations.append((name, line, f"{message} ({self.standard})"))
 
 
+class LayoutRules:
+    """Check the repository tree for source outside the source roots and loose conf YAML.
+
+    Layout is structural, so this reads every tracked file in both the
+    changed-file and ``--all`` modes: a stray folder fails whichever files a
+    change touches. Files at the repository root are tooling configuration
+    and are not checked.
+    """
+
+    def __init__(self, names: list[str], settings: Settings):
+        """Create a layout checker for every tracked repository file."""
+        self.names = names
+        self.settings = settings
+        self.violations: list[str] = []
+
+    def run(self) -> int:
+        """Check every tracked file, then print violations."""
+        for name in self.names:
+            self.check_source_root(Path(name))
+            self.check_conf_group(Path(name))
+            self.check_generated(Path(name))
+        for violation in sorted(self.violations):
+            print(violation)
+        if self.violations:
+            print(f"Layout checks failed with {len(self.violations)} violation(s).")
+            return 1
+        print(f"Layout checks passed for {len(self.names)} file(s).")
+        return 0
+
+    def check_source_root(self, path: Path) -> None:
+        """Require a source file in a folder to sit under a declared source root."""
+        if len(path.parts) < 2 or path.suffix not in self.settings.source_suffixes:
+            return
+        if path.parts[0] not in self.settings.source_roots:
+            self.violations.append(
+                f"{path.as_posix()}:1: source file sits in top-level folder "
+                f"{path.parts[0]}; move it under one of "
+                f"{', '.join(self.settings.source_roots)}"
+            )
+
+    def check_generated(self, path: Path) -> None:
+        """Reject tracked lock files and generated outputs; they are rebuilt, not committed."""
+        lock_names = (
+            "uv.lock",
+            "package-lock.json",
+            "bun.lock",
+            "bun.lockb",
+            "Cargo.lock",
+            "poetry.lock",
+            "yarn.lock",
+            "pnpm-lock.yaml",
+        )
+        if path.name in lock_names or path.parts[0] in ("outputs", "reports"):
+            self.violations.append(
+                f"{path.as_posix()}:1: generated file is tracked; remove it from git "
+                "and list it in .gitignore"
+            )
+
+    def check_conf_group(self, path: Path) -> None:
+        """Allow only config.yaml directly in a conf folder; other YAML sits in a group folder."""
+        if path.parent.name != "conf" or path.suffix not in (".yaml", ".yml"):
+            return
+        if path.name != "config.yaml":
+            self.violations.append(
+                f"{path.as_posix()}:1: only config.yaml may sit directly in "
+                f"{path.parent.as_posix()}; move {path.name} into a config group folder"
+            )
+
+
 class Command:
     """Resolve selected files and execute the checker."""
 
@@ -4082,6 +4184,10 @@ class Command:
             RepositoryRules(self.root, names, settings).run(),
             JavaScriptRules(self.root, names, options.all, settings).run(),
             UnusedCode(self.root, self.all_names(), settings).run(),
+            LayoutRules(
+                [name for name in self.all_names() if name not in settings.exclusions],
+                settings,
+            ).run(),
         ]
         if settings.ban_nonstandard_names and not options.all:
             statuses.append(NameRules(self.root, names, settings, options.base).run())
