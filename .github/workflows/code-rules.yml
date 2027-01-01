@@ -26,22 +26,18 @@ jobs:
       - uses: ./.github/actions/setup-ci-python
         with:
           python-version: "3.12"
-      - name: Check the checker matches videre-utils main
+      - name: Fetch the code-rules checker from videre-utils
         env:
           GH_TOKEN: ${{ secrets.VIDEREBOT_GITHUB_TOKEN }}
         run: |
-          canonical="$RUNNER_TEMP/canonical_code_rules.py"
-          if ! curl -fsSL --retry 3 --retry-delay 5 \
+          mkdir -p "$RUNNER_TEMP/videre-utils"
+          # curl ships with every runner; gh is missing on the node2 runners.
+          if ! curl -fsSL --retry 3 --retry-delay 10 \
             -H "Authorization: Bearer $GH_TOKEN" \
-            -H "Accept: application/vnd.github.raw" \
-            -o "$canonical" \
-            https://api.github.com/repos/VidereSports/videre-utils/contents/.github/scripts/code_rules.py \
-            || [ ! -s "$canonical" ]; then
-            echo "::error::could not fetch code_rules.py from videre-utils main"
-            exit 1
-          fi
-          if ! cmp -s .github/scripts/code_rules.py "$canonical"; then
-            echo "::error::.github/scripts/code_rules.py differs from videre-utils main; copy it byte for byte"
+            -o "$RUNNER_TEMP/videre-utils.tar.gz" \
+            https://api.github.com/repos/VidereSports/videre-utils/tarball/main \
+            || ! tar -xzf "$RUNNER_TEMP/videre-utils.tar.gz" -C "$RUNNER_TEMP/videre-utils" --strip-components=1; then
+            echo "::error::could not fetch the code-rules checker from videre-utils main"
             exit 1
           fi
       - name: Enforce code rules
@@ -49,4 +45,4 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then BASE_SHA=HEAD^; fi
-          python .github/scripts/code_rules.py --base "$BASE_SHA" --head HEAD
+          PYTHONPATH="$RUNNER_TEMP/videre-utils/src" python -m videre_code_rules --base "$BASE_SHA" --head HEAD
