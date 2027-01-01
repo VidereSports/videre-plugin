@@ -1,18 +1,18 @@
 <h1 align="center">Videre Plugin</h1>
 
-<p align="center"><img src="src/assets/banner.svg" alt="Videre Plugin, created by Videre Sports" width="100%"></p>
+<p align="center"><img src="videre-plugin/src/videre-plugin/assets/banner.svg" alt="Videre Plugin, created by Videre Sports" width="100%"></p>
 
 <div align="center">
 
 <p>
 <a href="https://www.npmjs.com/package/videre-mcp"><img src="https://img.shields.io/npm/v/videre-mcp" alt="npm"></a>
-<a href="https://registry.modelcontextprotocol.io/servers/com.videresports/videre-mcp"><img src="https://img.shields.io/badge/MCP%20Registry-com.videresports%2Fvidere--mcp-blue" alt="MCP Registry"></a>
+<a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=com.videresports%2Fvidere-mcp"><img src="https://img.shields.io/badge/MCP%20Registry-com.videresports%2Fvidere--mcp-blue" alt="MCP Registry"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-15803d" alt="License: AGPL-3.0"></a>
 <a href="https://videresports.com"><img src="https://img.shields.io/badge/created%20by-Videre%20Sports-111513" alt="Created by Videre Sports"></a>
 <a href="https://videresports.com"><img src="https://img.shields.io/badge/maintained%20by-Videre%20Sports-111513" alt="Maintained by Videre Sports"></a>
 </p>
 
-**Agent packaging for the Videre API: the hosted MCP server, the videre-api skill and a command that installs both.**
+**Agent packaging for the Videre API: the hosted MCP server, the skill and a command that installs both.**
 
 <p>
 <a href="#overview"><b>Overview</b></a> ·
@@ -31,25 +31,30 @@
 
 ## Overview
 
-Videre Plugin connects coding agents to the public Videre API. It holds three things: the hosted MCP server at `https://videresports.com/api/mcp`, the `videre-api` skill that teaches an agent the tools, and `videre-harness`, a command that registers the server and the skill in every harness it detects. No server code lives here.
+Videre Plugin connects coding agents to the public Videre API. It holds three things: the hosted MCP server at `https://videresports.com/api/mcp`, the `videre-plugin` skill that teaches an agent the tools, and `videre-harness`, a command that registers the server and the skill in every harness it detects. No server code lives here.
 
 > [!NOTE]
 > The endpoint is stateless streamable HTTP with no authentication and read-only tools. Any MCP client can use it without this package.
 
 ## Installation
 
-### Requirements
-
-Node.js 18 or later.
+Use Node.js 18 or later.
 
 ### Harness Command
 
 ```bash
-npx -y videre-harness          # every detected harness
-npx -y videre-harness --check  # report missing or stale entries; exit 1
+npx -y --package videre-mcp videre-harness          # every detected harness
+npx -y --package videre-mcp videre-harness --check  # report missing or stale entries; exit 1
 ```
 
-Covers Claude Code, Codex, OpenCode, Cursor, VS Code, Gemini CLI, Antigravity, Claude Desktop and Cline. Each harness is detected by its own directory, only the Videre entry is written, and re-running is a no-op. Options: `--harness <name>` (repeatable), `--endpoint <url>`, `--no-skill`, `--json`.
+Covers Claude Code, Codex, OpenCode, Cursor, VS Code, Gemini CLI, Antigravity, Claude Desktop and Cline. Each harness is detected by its own directory, only the Videre entry is written, and re-running is a no-op.
+
+| Option | What it does |
+| --- | --- |
+| `--harness <name>` | Limit to one harness; repeat for several |
+| `--endpoint <url>` | Point at another MCP endpoint |
+| `--no-skill` | Register the server only |
+| `--json` | Print the result as JSON |
 
 Claude Desktop is stdio-only and points at the `videre-mcp` bridge from this installation.
 
@@ -59,7 +64,7 @@ Claude Desktop is stdio-only and points at the `videre-mcp` bridge from this ins
 npm install -g videre-mcp
 ```
 
-The bridge is also runnable without an install with `npx -y videre-mcp`.
+The bridge runs without an install through `npx -y videre-mcp`.
 
 ### Testing
 
@@ -69,11 +74,57 @@ npm test
 
 ## Clients
 
-- **Claude Code**: copy `.mcp.json` into a project, or use this repository as a marketplace: `claude plugin marketplace add VidereSports/videre-plugin` then `claude plugin install videre-football@videre`.
-- **OpenCode** (`opencode.json`; the `servers` level is gone on 1.x): `"mcp": {"servers": {"videre": {"type": "remote", "url": "https://videresports.com/api/mcp", "oauth": false}}}`
-- **Stdio-only clients** (Claude Desktop, Cursor, VS Code and others): `npx -y videre-mcp`, or `{"mcpServers": {"videre": {"command": "npx", "args": ["-y", "videre-mcp"]}}}`. VS Code uses the same shape under `servers` with `"type": "stdio"`.
-- **Claude.ai / ChatGPT**: add the URL as a custom connector, with authentication off.
-- **Anything else**: point it at the URL with streamable HTTP. A bare `tools/list` works without an `initialize` handshake.
+### Claude Code
+
+Copy `videre-plugin/.mcp.json` into a project, or install the plugin from this repository:
+
+```bash
+claude plugin marketplace add VidereSports/videre-plugin
+claude plugin install videre-football@videre
+```
+
+### OpenCode
+
+Add the server to `opencode.json`; the `servers` level is gone on 1.x.
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "videre": {
+        "type": "remote",
+        "url": "https://videresports.com/api/mcp",
+        "oauth": false
+      }
+    }
+  }
+}
+```
+
+### Stdio-only Clients
+
+Claude Desktop, Cursor, VS Code and others run the bridge:
+
+```json
+{
+  "mcpServers": {
+    "videre": {
+      "command": "npx",
+      "args": ["-y", "videre-mcp"]
+    }
+  }
+}
+```
+
+VS Code uses the same shape under `servers` with `"type": "stdio"`.
+
+### Claude.ai and ChatGPT
+
+Add `https://videresports.com/api/mcp` as a custom connector, with authentication off.
+
+### Anything Else
+
+Point the client at the URL with streamable HTTP. A bare `tools/list` works without an `initialize` handshake.
 
 ## Tools
 
@@ -103,14 +154,14 @@ One markdown resource template is also exposed: `videre://players/{player_id}` r
 
 ## Documentation
 
-[llms.txt](https://videresports.com/llms.txt) · [server card](https://videresports.com/.well-known/mcp/server-card.json)
-
-The skill is also served at `https://videresports.com/.well-known/agent-skills/videre-api/SKILL.md`, indexed at `.../agent-skills/index.json`. Keep the copies in sync.
+- [llms.txt](https://videresports.com/llms.txt): the site and API map for agents
+- [Connect an agent](https://videresports.com/mcp): one-click installs, per-client commands and the stdio bridge
+- [Server card](https://videresports.com/.well-known/mcp/server-card.json): the hosted server's metadata
 
 Public listings:
 
-- [MCP Registry](https://registry.modelcontextprotocol.io/servers/com.videresports/videre-mcp) — `com.videresports/videre-mcp`, remote and npm package entries with the brand icon.
-- [npm](https://www.npmjs.com/package/videre-mcp) — the stdio bridge package, published by trusted publishing with provenance.
+- [npm](https://www.npmjs.com/package/videre-mcp): the stdio bridge package, published by trusted publishing
+- [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.videresports%2Fvidere-mcp): `com.videresports/videre-mcp`, remote and npm package entries with the brand icon
 
 ## Repository Structure
 
@@ -121,21 +172,24 @@ videre-plugin/
 │   ├── ISSUE_TEMPLATE/
 │   ├── actions/
 │   └── workflows/
-├── src/
-│   ├── assets/
-│   ├── bin/
+├── videre-plugin/
+│   ├── .claude-plugin/
 │   ├── skills/
-│   │   └── videre-api/
-│   └── test/
+│   │   └── videre-plugin/
+│   ├── src/
+│   │   └── videre-plugin/
+│   │       ├── assets/
+│   │       └── bin/
+│   ├── tests/
+│   ├── .mcp.json
+│   ├── mcp.json
+│   └── plugin.json
 ├── .gitignore
-├── .mcp.json
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── README.md
 ├── eslint.code-rules.config.mjs
-├── mcp.json
 ├── package.json
-├── plugin.json
 └── server.json
 ```
 
@@ -157,7 +211,10 @@ Teams and companies that cannot meet the AGPL terms can get a commercial license
 
 <p align="center">
 <a href="https://videresports.com">
-<img src="src/assets/logo.png" alt="Videre Sports" width="220">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="videre-plugin/src/videre-plugin/assets/videre-logo-on-dark.svg">
+<img src="videre-plugin/src/videre-plugin/assets/videre-logo-on-light.svg" alt="Videre Football" width="220">
+</picture>
 </a>
 </p>
 

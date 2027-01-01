@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "videre-football",
   "version": "1.1.4",
-  "description": "Videre NFL projections, rankings and player data as read-only MCP tools, plus the videre-api skill.",
+  "description": "Videre NFL projections, rankings and player data as read-only MCP tools, plus the videre-plugin skill.",
   "author": {
     "name": "Videre",
     "url": "https://videresports.com"
@@ -34,8 +34,8 @@
           "Compare two players for my lineup"
         ],
         "brandColor": "#15803d",
-        "logo": "./src/assets/logo.png",
-        "composerIcon": "./src/assets/icon.png"
+        "logo": "./src/videre-plugin/assets/logo.png",
+        "composerIcon": "./src/videre-plugin/assets/icon.png"
       },
       "review": {
         "test_cases": {

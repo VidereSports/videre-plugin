@@ -4,15 +4,15 @@
   "description": "Stdio bridge to the public Videre MCP server (streamable HTTP) and a command that registers the server and skill in every agent harness.",
   "type": "module",
   "bin": {
-    "videre-mcp": "./src/bin/videre-mcp.js",
-    "videre-harness": "./src/bin/videre-harness.js"
+    "videre-mcp": "./videre-plugin/src/videre-plugin/bin/videre-mcp.js",
+    "videre-harness": "./videre-plugin/src/videre-plugin/bin/videre-harness.js"
   },
   "files": [
-    "src/bin/videre-mcp.js",
-    "src/bin/videre-harness.js",
-    "src/harness.js",
-    "src/assets",
-    "src/skills"
+    "videre-plugin/src/videre-plugin/bin/videre-mcp.js",
+    "videre-plugin/src/videre-plugin/bin/videre-harness.js",
+    "videre-plugin/src/videre-plugin/harness.js",
+    "videre-plugin/src/videre-plugin/assets",
+    "videre-plugin/skills"
   ],
   "engines": {
     "node": ">=18"
@@ -40,5 +40,17 @@
   "homepage": "https://videresports.com",
   "bugs": {
     "url": "https://github.com/VidereSports/videre-plugin/issues"
+  },
+  "videre_code_rules": {
+    "source_roots": [
+      ".github",
+      "videre-plugin"
+    ],
+    "javascript_source_dirs": [
+      "videre-plugin/src"
+    ],
+    "javascript_test_dirs": [
+      "videre-plugin/tests"
+    ]
   }
 }

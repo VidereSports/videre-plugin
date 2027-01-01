@@ -8,7 +8,7 @@ body:
     attributes:
       label: Location
       description: The file or section.
-      placeholder: "README.md, CONTRIBUTING.md, src/skills/videre-api/SKILL.md"
+      placeholder: "README.md, CONTRIBUTING.md, videre-plugin/skills/videre-plugin/SKILL.md"
     validations:
       required: true
   - type: textarea
