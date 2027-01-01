@@ -43,9 +43,6 @@
   },
   "videre_code_rules": {
     "source_roots": [
-      "src",
-      "tests",
-      "test",
       ".github",
       "videre-plugin"
     ],

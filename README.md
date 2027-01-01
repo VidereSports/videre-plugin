@@ -154,14 +154,14 @@ One markdown resource template is also exposed: `videre://players/{player_id}` r
 
 ## Documentation
 
-- [llms.txt](https://videresports.com/llms.txt) — the site and API map for agents
-- [Connect an agent](https://videresports.com/mcp) — one-click installs, per-client commands and the stdio bridge
-- [Server card](https://videresports.com/.well-known/mcp/server-card.json) — the hosted server's metadata
+- [llms.txt](https://videresports.com/llms.txt): the site and API map for agents
+- [Connect an agent](https://videresports.com/mcp): one-click installs, per-client commands and the stdio bridge
+- [Server card](https://videresports.com/.well-known/mcp/server-card.json): the hosted server's metadata
 
 Public listings:
 
-- [npm](https://www.npmjs.com/package/videre-mcp) — the stdio bridge package, published by trusted publishing
-- [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.videresports%2Fvidere-mcp) — `com.videresports/videre-mcp`, remote and npm package entries with the brand icon
+- [npm](https://www.npmjs.com/package/videre-mcp): the stdio bridge package, published by trusted publishing
+- [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.videresports%2Fvidere-mcp): `com.videresports/videre-mcp`, remote and npm package entries with the brand icon
 
 ## Repository Structure
 
