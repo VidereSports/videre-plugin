@@ -3,7 +3,7 @@ name: Publish MCP Registry
 # Publishes the hosted server's metadata in server.json to the official
 # MCP Registry. The com.videresports namespace is proved by the domain key:
 # the public proof lives at
-# https://videresports.com/.well-known/mcp-registry-auth (videre-client) and
+# https://videresports.com/.well-known/mcp-registry-auth (videre-frontend) and
 # the private key is the MCP_PRIVATE_KEY repository secret.
 #
 # A tag also stamps server.json with the tag's version, so a release only
