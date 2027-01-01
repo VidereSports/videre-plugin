@@ -10,7 +10,7 @@
       "name": "videre-football",
       "description": "Videre NFL projections, rankings and player data (read-only MCP server plus API skill).",
       "category": "analytics",
-      "source": "./"
+      "source": "./videre-plugin"
     }
   ]
 }

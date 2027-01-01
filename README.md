@@ -1,6 +1,6 @@
 <h1 align="center">Videre Plugin</h1>
 
-<p align="center"><img src="src/assets/banner.svg" alt="Videre Plugin, created by Videre Sports" width="100%"></p>
+<p align="center"><img src="videre-plugin/src/videre-plugin/assets/banner.svg" alt="Videre Plugin, created by Videre Sports" width="100%"></p>
 
 <div align="center">
 
@@ -69,7 +69,7 @@ npm test
 
 ## Clients
 
-- **Claude Code**: copy `.mcp.json` into a project, or use this repository as a marketplace: `claude plugin marketplace add VidereSports/videre-plugin` then `claude plugin install videre-football@videre`.
+- **Claude Code**: copy `videre-plugin/.mcp.json` into a project, or use this repository as a marketplace: `claude plugin marketplace add VidereSports/videre-plugin` then `claude plugin install videre-football@videre`.
 - **OpenCode** (`opencode.json`; the `servers` level is gone on 1.x): `"mcp": {"servers": {"videre": {"type": "remote", "url": "https://videresports.com/api/mcp", "oauth": false}}}`
 - **Stdio-only clients** (Claude Desktop, Cursor, VS Code and others): `npx -y videre-mcp`, or `{"mcpServers": {"videre": {"command": "npx", "args": ["-y", "videre-mcp"]}}}`. VS Code uses the same shape under `servers` with `"type": "stdio"`.
 - **Claude.ai / ChatGPT**: add the URL as a custom connector, with authentication off.
@@ -122,22 +122,23 @@ videre-plugin/
 │   ├── actions/
 │   └── workflows/
 ├── videre-plugin/
+│   ├── .claude-plugin/
+│   ├── skills/
+│   │   └── videre-api/
 │   ├── src/
 │   │   └── videre-plugin/
 │   │       ├── assets/
-│   │       ├── bin/
-│   │       └── skills/
-│   │           └── videre-api/
-│   └── tests/
+│   │       └── bin/
+│   ├── tests/
+│   ├── .mcp.json
+│   ├── mcp.json
+│   └── plugin.json
 ├── .gitignore
-├── .mcp.json
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── README.md
 ├── eslint.code-rules.config.mjs
-├── mcp.json
 ├── package.json
-├── plugin.json
 └── server.json
 ```
 
@@ -159,7 +160,7 @@ Teams and companies that cannot meet the AGPL terms can get a commercial license
 
 <p align="center">
 <a href="https://videresports.com">
-<img src="src/assets/logo.png" alt="Videre Sports" width="220">
+<img src="videre-plugin/src/videre-plugin/assets/logo.png" alt="Videre Sports" width="220">
 </a>
 </p>
 

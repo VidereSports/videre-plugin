@@ -12,7 +12,7 @@
     "videre-plugin/src/videre-plugin/bin/videre-harness.js",
     "videre-plugin/src/videre-plugin/harness.js",
     "videre-plugin/src/videre-plugin/assets",
-    "videre-plugin/src/videre-plugin/skills"
+    "videre-plugin/skills"
   ],
   "engines": {
     "node": ">=18"
