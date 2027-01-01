@@ -33,7 +33,7 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 
 const { version } = JSON.parse(
-  readFileSync(new URL("../../package.json", import.meta.url), "utf8"),
+  readFileSync(new URL("../../../../package.json", import.meta.url), "utf8"),
 );
 
 if (process.argv[2] === "--help" || process.argv[2] === "-h") {

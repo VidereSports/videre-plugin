@@ -1,6 +1,6 @@
 export default [
   {
-    files: ["src/**/*.{js,mjs}"],
+    files: ["videre-plugin/src/**/*.{js,mjs}"],
     languageOptions: {
       ecmaVersion: 2023,
       sourceType: "module",

@@ -16,10 +16,10 @@ import { fileURLToPath } from "node:url";
 import {
   buildHarnessCatalog,
   HarnessRegistration,
-} from "../harness.js";
+} from "../src/videre-plugin/harness.js";
 
 test("bridge forwards initialize, tools/list and tools/call", async () => {
-  const child = spawn(process.execPath, ["src/bin/videre-mcp.js"], {
+  const child = spawn(process.execPath, ["videre-plugin/src/videre-plugin/bin/videre-mcp.js"], {
     stdio: ["pipe", "pipe", "pipe"],
   });
   const responses = new Map();
@@ -90,7 +90,7 @@ test("bridge --version and --help exit without connecting", () => {
     ["--help", "Usage: videre-mcp"],
     ["-h", "Usage: videre-mcp"],
   ]) {
-    const result = spawnSync(process.execPath, ["src/bin/videre-mcp.js", flag], {
+    const result = spawnSync(process.execPath, ["videre-plugin/src/videre-plugin/bin/videre-mcp.js", flag], {
       encoding: "utf8",
       timeout: 10000,
     });
@@ -112,7 +112,7 @@ test("bridge --version and --help exit without connecting", () => {
  */
 
 
-const HARNESS_BIN = fileURLToPath(new URL("../bin/videre-harness.js", import.meta.url));
+const HARNESS_BIN = fileURLToPath(new URL("../src/videre-plugin/bin/videre-harness.js", import.meta.url));
 const TEST_ENDPOINT = "https://example.test/api/mcp";
 
 function harnessHome() {
