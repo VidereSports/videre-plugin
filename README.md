@@ -213,7 +213,7 @@ Teams and companies that cannot meet the AGPL terms can get a commercial license
 <a href="https://videresports.com">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="videre-plugin/src/videre-plugin/assets/videre-logo-on-dark.svg">
-<img src="videre-plugin/src/videre-plugin/assets/videre-logo-on-light.svg" alt="Videre Sports" width="220">
+<img src="videre-plugin/src/videre-plugin/assets/videre-logo-on-light.svg" alt="Videre Football" width="220">
 </picture>
 </a>
 </p>
