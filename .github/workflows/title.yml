@@ -1,0 +1,49 @@
+name: Title
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  title:
+    if: github.event.pull_request.state == 'open' && github.event.pull_request.user.login != 'dependabot[bot]'
+    name: Title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the pull request title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          python3 - <<'PYTHON'
+          import os
+          import re
+          import sys
+
+          TYPES = "FIX|FEAT|PERF|DOCS|REFACTOR|TEST|BUILD"
+          TITLE = os.environ.get("PR_TITLE", "").strip()
+          PATTERN = re.compile(
+              rf"^(?:{TYPES})(?:\([a-z0-9][a-z0-9/_ -]*\))?: [A-Z0-9`].*$"
+          )
+          problems = []
+          if not PATTERN.fullmatch(TITLE):
+              problems.append(
+                  "the title must read '<TYPE>: <Summary>', where TYPE is one of "
+                  "FIX, FEAT, PERF, DOCS, REFACTOR, TEST or BUILD, an optional "
+                  "(scope) may follow it, and the summary is capitalised"
+              )
+          if TITLE.endswith("."):
+              problems.append("the title must not end with a period")
+          if len(TITLE) > 72:
+              problems.append("the title is longer than 72 characters")
+          for problem in problems:
+              print("::error::" + problem)
+          raise SystemExit(1 if problems else 0)
+          PYTHON
