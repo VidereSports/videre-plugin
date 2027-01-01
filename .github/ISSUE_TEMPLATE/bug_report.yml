@@ -1,0 +1,47 @@
+name: Bug report
+description: Something is broken or behaves incorrectly.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filling this in. Search the open and closed issues first; for usage questions, use the Question template.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What Happened
+      description: What went wrong, in one or two plain sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What should have happened instead, in one sentence.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps To Reproduce
+      description: The smallest command or config that shows the problem, with a fenced code block when it helps. Never paste tokens or private keys.
+      placeholder: |
+        ```bash
+        npx videre-harness --check
+        ```
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: Node.js, videre-mcp and the client harness and version you ran.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The stderr output from the bridge or harness, when there is any.
+      render: text

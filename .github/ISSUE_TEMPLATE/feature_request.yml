@@ -1,0 +1,40 @@
+name: Feature request
+description: Propose new functionality or a change to existing behavior.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem before the solution.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is missing or awkward today, and who it affects. Two or three plain sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: What the command, config or behavior should look like, as a short list or a small example.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Other approaches, and why they are worse or would not fit.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Links, related issues or clients that would help.
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      description: Optional; opening an issue never requires taking on the work.
+      options:
+        - label: I can open a pull request for this.
