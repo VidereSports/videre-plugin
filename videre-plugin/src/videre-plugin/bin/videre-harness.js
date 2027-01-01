@@ -3,7 +3,7 @@
  * Author: Dylan Drummey
  * Created: 2026-12-06
  * Last updated: 2026-12-06
- * Description: Registers the Videre MCP server and the videre-api skill in
+ * Description: Registers the Videre MCP server and the videre-plugin skill in
  * every detected agent harness, or reports which harnesses are missing or
  * stale with --check.
  */
@@ -20,7 +20,7 @@ import {
 
 const USAGE = `Usage: videre-harness [options]
 
-Registers the Videre MCP server and the videre-api skill in every detected
+Registers the Videre MCP server and the videre-plugin skill in every detected
 agent harness.
 
 Options:

@@ -12,7 +12,7 @@
 <a href="https://videresports.com"><img src="https://img.shields.io/badge/maintained%20by-Videre%20Sports-111513" alt="Maintained by Videre Sports"></a>
 </p>
 
-**Agent packaging for the Videre API: the hosted MCP server, the videre-api skill and a command that installs both.**
+**Agent packaging for the Videre API: the hosted MCP server, the videre-plugin skill and a command that installs both.**
 
 <p>
 <a href="#overview"><b>Overview</b></a> ·
@@ -31,7 +31,7 @@
 
 ## Overview
 
-Videre Plugin connects coding agents to the public Videre API. It holds three things: the hosted MCP server at `https://videresports.com/api/mcp`, the `videre-api` skill that teaches an agent the tools, and `videre-harness`, a command that registers the server and the skill in every harness it detects. No server code lives here.
+Videre Plugin connects coding agents to the public Videre API. It holds three things: the hosted MCP server at `https://videresports.com/api/mcp`, the `videre-plugin` skill that teaches an agent the tools, and `videre-harness`, a command that registers the server and the skill in every harness it detects. No server code lives here.
 
 > [!NOTE]
 > The endpoint is stateless streamable HTTP with no authentication and read-only tools. Any MCP client can use it without this package.
@@ -105,8 +105,6 @@ One markdown resource template is also exposed: `videre://players/{player_id}` r
 
 [llms.txt](https://videresports.com/llms.txt) · [server card](https://videresports.com/.well-known/mcp/server-card.json)
 
-The skill is also served at `https://videresports.com/.well-known/agent-skills/videre-api/SKILL.md`, indexed at `.../agent-skills/index.json`. Keep the copies in sync.
-
 Public listings:
 
 - [MCP Registry](https://registry.modelcontextprotocol.io/servers/com.videresports/videre-mcp) — `com.videresports/videre-mcp`, remote and npm package entries with the brand icon.
@@ -124,7 +122,7 @@ videre-plugin/
 ├── videre-plugin/
 │   ├── .claude-plugin/
 │   ├── skills/
-│   │   └── videre-api/
+│   │   └── videre-plugin/
 │   ├── src/
 │   │   └── videre-plugin/
 │   │       ├── assets/

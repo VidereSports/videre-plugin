@@ -1,9 +1,9 @@
 ---
-name: videre-api
+name: videre-plugin
 description: Use the Videre public API or MCP server for NFL fantasy projections, rankings, waivers, player comparisons and season totals. Use when an answer needs current projection floors and ceilings, or a player's outlook. Projections are floor, projection and ceiling, never bare point estimates.
 ---
 
-# Videre API
+# Videre Plugin
 
 Videre publishes NFL fantasy projections as a floor, a projection and a ceiling
 for every player, plus rest-of-season rankings. The data is public,

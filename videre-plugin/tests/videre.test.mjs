@@ -212,7 +212,7 @@ test("installs the skill, reports it stale when edited, and restores it", () => 
   assert.equal(claudeCode.inspect().skill_status, "current");
 
   writeFileSync(
-    join(homeDirectory, ".claude", "skills", "videre-api", "SKILL.md"),
+    join(homeDirectory, ".claude", "skills", "videre-plugin", "SKILL.md"),
     "An older skill body.\n",
   );
   assert.equal(claudeCode.inspect().skill_status, "stale");
