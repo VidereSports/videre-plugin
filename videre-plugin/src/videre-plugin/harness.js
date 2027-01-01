@@ -25,7 +25,13 @@ export const VIDERE_MCP_ENDPOINT = "https://videresports.com/api/mcp";
 
 function vscodeUserDirectory(homeDirectory, platform) {
   if (platform === "darwin") {
-    return join(homeDirectory, "Library", "Application Support", "Code", "User");
+    return join(
+      homeDirectory,
+      "Library",
+      "Application Support",
+      "Code",
+      "User",
+    );
   }
   if (platform === "win32") {
     return join(homeDirectory, "AppData", "Roaming", "Code", "User");
@@ -51,9 +57,15 @@ function claudeDesktopDirectory(homeDirectory, platform) {
  * @param {NodeJS.Platform} [options.platform] The operating system, defaulting to this process's.
  * @returns {Array<object>} One descriptor per harness.
  */
-export function buildHarnessCatalog({ homeDirectory, platform = process.platform }) {
+export function buildHarnessCatalog({
+  homeDirectory,
+  platform = process.platform,
+}) {
   const vscodeDirectory = vscodeUserDirectory(homeDirectory, platform);
-  const claudeDesktopConfigDirectory = claudeDesktopDirectory(homeDirectory, platform);
+  const claudeDesktopConfigDirectory = claudeDesktopDirectory(
+    homeDirectory,
+    platform,
+  );
   const geminiDirectory = join(homeDirectory, ".gemini");
   const opencodeDirectory = join(homeDirectory, ".config", "opencode");
 
@@ -123,7 +135,10 @@ export function buildHarnessCatalog({ homeDirectory, platform = process.platform
     },
     {
       name: "claude-desktop",
-      config_path: join(claudeDesktopConfigDirectory, "claude_desktop_config.json"),
+      config_path: join(
+        claudeDesktopConfigDirectory,
+        "claude_desktop_config.json",
+      ),
       config_format: "json",
       server_path: ["mcpServers", "videre"],
       server_entry: ({ bridgeCommand }) => bridgeCommand,
@@ -135,7 +150,11 @@ export function buildHarnessCatalog({ homeDirectory, platform = process.platform
       config_path: join(homeDirectory, ".cline", "mcp.json"),
       config_format: "json",
       server_path: ["mcpServers", "videre"],
-      server_entry: ({ endpoint }) => ({ type: "streamableHttp", url: endpoint, disabled: false }),
+      server_entry: ({ endpoint }) => ({
+        type: "streamableHttp",
+        url: endpoint,
+        disabled: false,
+      }),
       skill_directory: join(homeDirectory, ".cline", "skills"),
       detection_directory: join(homeDirectory, ".cline"),
     },
@@ -213,7 +232,9 @@ export function readTomlSection(text, sectionName) {
     if (separator === -1) {
       continue;
     }
-    entries[line.slice(0, separator).trim()] = parseTomlScalar(line.slice(separator + 1));
+    entries[line.slice(0, separator).trim()] = parseTomlScalar(
+      line.slice(separator + 1),
+    );
   }
   return entries;
 }
@@ -227,14 +248,23 @@ export function setTomlSection(text, sectionName, entries) {
 
   let output;
   if (start === -1) {
-    const separator = text === "" || text.endsWith("\n\n") ? "" : text.endsWith("\n") ? "\n" : "\n\n";
+    const separator =
+      text === "" || text.endsWith("\n\n")
+        ? ""
+        : text.endsWith("\n")
+          ? "\n"
+          : "\n\n";
     output = `${text}${separator}[${sectionName}]\n${entryLines.join("\n")}\n`;
   } else {
     let end = start + 1;
     while (end < lines.length && !lines[end].trim().startsWith("[")) {
       end++;
     }
-    output = [...lines.slice(0, start + 1), ...entryLines, ...lines.slice(end)].join("\n");
+    output = [
+      ...lines.slice(0, start + 1),
+      ...entryLines,
+      ...lines.slice(end),
+    ].join("\n");
   }
   return output.endsWith("\n") ? output : `${output}\n`;
 }
@@ -247,10 +277,15 @@ export function writeConfigText(filePath, text) {
 }
 
 const SKILL_NAME = "videre-api";
-const SKILL_SOURCE_DIRECTORY = fileURLToPath(new URL("./skills/videre-api", import.meta.url));
+const SKILL_SOURCE_DIRECTORY = fileURLToPath(
+  new URL("./skills/videre-api", import.meta.url),
+);
 
 export class HarnessRegistration {
-  constructor(harness, { endpoint, bridgeCommand, skillSourceDirectory = SKILL_SOURCE_DIRECTORY }) {
+  constructor(
+    harness,
+    { endpoint, bridgeCommand, skillSourceDirectory = SKILL_SOURCE_DIRECTORY },
+  ) {
     this.harness = harness;
     this.endpoint = endpoint;
     this.bridgeCommand = bridgeCommand;
@@ -287,7 +322,9 @@ export class HarnessRegistration {
     if (actual === undefined) {
       return "missing";
     }
-    return isDeepStrictEqual(actual, this.expectedServerEntry()) ? "current" : "stale";
+    return isDeepStrictEqual(actual, this.expectedServerEntry())
+      ? "current"
+      : "stale";
   }
 
   skillFilePath() {
@@ -304,8 +341,13 @@ export class HarnessRegistration {
     if (!existsSync(this.skillFilePath())) {
       return "missing";
     }
-    const source = readFileSync(join(this.skillSourceDirectory, "SKILL.md"), "utf8");
-    return readFileSync(this.skillFilePath(), "utf8") === source ? "current" : "stale";
+    const source = readFileSync(
+      join(this.skillSourceDirectory, "SKILL.md"),
+      "utf8",
+    );
+    return readFileSync(this.skillFilePath(), "utf8") === source
+      ? "current"
+      : "stale";
   }
 
   inspect() {
