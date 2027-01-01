@@ -1,0 +1,30 @@
+name: Documentation issue
+description: Something in the README, CONTRIBUTING or the skill is wrong, missing or unclear.
+title: "[Docs]: "
+labels: ["documentation"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: The file or section.
+      placeholder: "README.md, CONTRIBUTING.md, src/skills/videre-api/SKILL.md"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What Is Wrong Or Missing
+      description: Quote the sentence or describe the gap.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested Change
+      description: The replacement wording or the example that should be added.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Links or commands that would help.

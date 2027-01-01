@@ -1,0 +1,30 @@
+name: Question
+description: Ask how to set up the plugin, the MCP server or the skill.
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For usage questions. If you believe something is broken, use the Bug report template instead.
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What you are trying to do and where you are stuck.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What You Tried
+      description: The command or config you ran and what happened, in a fenced code block when it helps.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Node.js, videre-mcp, the client harness and its version.
+    validations:
+      required: true
