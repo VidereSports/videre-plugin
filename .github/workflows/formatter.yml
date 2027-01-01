@@ -17,7 +17,7 @@ jobs:
   format:
     if: github.event.action != 'closed'
     name: Formatter
-    runs-on: ${{ fromJSON(vars.LIGHT_CHECK_RUNNER) }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
