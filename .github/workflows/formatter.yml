@@ -33,4 +33,4 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then BASE_SHA=HEAD^; fi
-          git diff --name-only -z --diff-filter=ACMR "$BASE_SHA" HEAD -- 'src/**/*.js' 'src/**/*.css' | xargs -0 -r npx --yes prettier@3.9.6 --check
+          git diff --name-only -z --diff-filter=ACMR "$BASE_SHA" HEAD -- 'videre-plugin/src/**/*.js' 'videre-plugin/src/**/*.css' | xargs -0 -r npx --yes prettier@3.9.6 --check

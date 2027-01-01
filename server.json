@@ -11,7 +11,7 @@
   "websiteUrl": "https://videresports.com",
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/VidereSports/videre-plugin/main/src/assets/logo.png",
+      "src": "https://raw.githubusercontent.com/VidereSports/videre-plugin/main/videre-plugin/src/videre-plugin/assets/logo.png",
       "mimeType": "image/png",
       "sizes": ["512x512"]
     }

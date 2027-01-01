@@ -34,8 +34,8 @@
           "Compare two players for my lineup"
         ],
         "brandColor": "#15803d",
-        "logo": "./src/assets/logo.png",
-        "composerIcon": "./src/assets/icon.png"
+        "logo": "./videre-plugin/src/videre-plugin/assets/logo.png",
+        "composerIcon": "./videre-plugin/src/videre-plugin/assets/icon.png"
       },
       "review": {
         "test_cases": {
