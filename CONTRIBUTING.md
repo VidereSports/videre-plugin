@@ -48,7 +48,7 @@ Use lowercase letters, numbers and hyphens. Keep the short name to a few words.
 - Keep each branch to one issue and each commit to one logical change.
 - Put code under `src/`, and put the suite in `src/test/videre.test.mjs`.
 - Add or update tests for every change in behavior.
-- The skill at `skills/videre-api/SKILL.md` is also served from videresports.com. Keep the two copies in sync, and update the README when you change setup or a command.
+- The skill at `src/skills/videre-api/SKILL.md` is also served from videresports.com. Keep the two copies in sync, and update the README when you change setup or a command.
 
 ## 5. Run the Checks
 

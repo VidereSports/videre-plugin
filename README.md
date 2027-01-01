@@ -121,11 +121,11 @@ videre-plugin/
 │   ├── ISSUE_TEMPLATE/
 │   ├── actions/
 │   └── workflows/
-├── skills/
-│   └── videre-api/
 ├── src/
 │   ├── assets/
 │   ├── bin/
+│   ├── skills/
+│   │   └── videre-api/
 │   └── test/
 ├── .gitignore
 ├── .mcp.json

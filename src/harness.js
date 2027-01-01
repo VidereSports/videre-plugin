@@ -247,7 +247,7 @@ export function writeConfigText(filePath, text) {
 }
 
 const SKILL_NAME = "videre-api";
-const SKILL_SOURCE_DIRECTORY = fileURLToPath(new URL("../skills/videre-api", import.meta.url));
+const SKILL_SOURCE_DIRECTORY = fileURLToPath(new URL("./skills/videre-api", import.meta.url));
 
 export class HarnessRegistration {
   constructor(harness, { endpoint, bridgeCommand, skillSourceDirectory = SKILL_SOURCE_DIRECTORY }) {
