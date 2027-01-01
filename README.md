@@ -123,10 +123,20 @@ videre-plugin/
 │   └── workflows/
 ├── skills/
 │   └── videre-api/
-└── src/
-    ├── assets/
-    ├── bin/
-    └── test/
+├── src/
+│   ├── assets/
+│   ├── bin/
+│   └── test/
+├── .gitignore
+├── .mcp.json
+├── CONTRIBUTING.md
+├── LICENSE
+├── README.md
+├── eslint.code-rules.config.mjs
+├── mcp.json
+├── package.json
+├── plugin.json
+└── server.json
 ```
 
 ## Contributing
