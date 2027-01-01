@@ -115,19 +115,32 @@ Public listings:
 ## Repository Structure
 
 ```
-.claude-plugin/
-.github/
-skills/videre-api/SKILL.md
-src/
-.gitignore
-.mcp.json
-CONTRIBUTING.md
-LICENSE
-README.md
-mcp.json
-package.json
-plugin.json
-server.json
+videre-plugin/
+├── .claude-plugin/
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   ├── actions/
+│   ├── workflows/
+│   ├── CODEOWNERS
+│   └── pull_request_template.md
+├── skills/
+│   └── videre-api/
+│       └── SKILL.md
+├── src/
+│   ├── assets/
+│   ├── bin/
+│   ├── test/
+│   └── harness.js
+├── .gitignore
+├── .mcp.json
+├── CONTRIBUTING.md
+├── LICENSE
+├── README.md
+├── eslint.code-rules.config.mjs
+├── mcp.json
+├── package.json
+├── plugin.json
+└── server.json
 ```
 
 ## Contributing
