@@ -120,27 +120,13 @@ videre-plugin/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
 │   ├── actions/
-│   ├── workflows/
-│   ├── CODEOWNERS
-│   └── pull_request_template.md
+│   └── workflows/
 ├── skills/
 │   └── videre-api/
-│       └── SKILL.md
-├── src/
-│   ├── assets/
-│   ├── bin/
-│   ├── test/
-│   └── harness.js
-├── .gitignore
-├── .mcp.json
-├── CONTRIBUTING.md
-├── LICENSE
-├── README.md
-├── eslint.code-rules.config.mjs
-├── mcp.json
-├── package.json
-├── plugin.json
-└── server.json
+└── src/
+    ├── assets/
+    ├── bin/
+    └── test/
 ```
 
 ## Contributing
